@@ -63,31 +63,54 @@ const Header = () => {
     setHeaderStatus(localStorage.getItem("HeaderStatus")??false)
   }, []);
 
-  const handleChange = (e, index) => {
+  // const handleChange = (e, index) => {
+  //   const value = e.target.value;
+  //   if (!/^\d*$/.test(value)) return; // Only numbers allowed
+
+  //   const newOtp = [...otp];
+  //   newOtp[index] = value;
+  //   setOtp(newOtp);
+
+  //   // Move to next input if not last and value entered
+  //   if (value && index < 5) {
+  //     inputRefs.current[index + 1].focus();
+  //   }
+
+  //   // Close modal when all digits filled
+  //   if (newOtp.every((digit) => digit !== "")) {
+  //     setOtpStatus(false);
+  //     setregstatus(true);
+  //   }
+    
+  // };
+
+   const handleChange = (e, index) => {
     const value = e.target.value;
-    if (!/^\d*$/.test(value)) return; // Only numbers allowed
+    if (/^\d$/.test(value) || value === "") {
+      const newOtp = [...otp];
+      newOtp[index] = value;
+      setOtp(newOtp);
 
-    const newOtp = [...otp];
-    newOtp[index] = value;
-    setOtp(newOtp);
+      if (value && index < otp.length - 1) {
+        inputRefs.current[index + 1].focus();
+      }
 
-    // Move to next input if not last and value entered
-    if (value && index < 5) {
-      inputRefs.current[index + 1].focus();
-    }
-
-    // Close modal when all digits filled
-    if (newOtp.every((digit) => digit !== "")) {
-      setOtpStatus(false);
-      setregstatus(true);
+      if (newOtp.every((digit) => digit !== "")) {
+        setOtpStatus(false);
+                setregstatus(false);
+                setHeaderStatus(true)
+        toast.success("Register Successfully");
+      }
     }
   };
 
   const handleKeyDown = (e, index) => {
-    if (e.key === "Backspace" && !otp[index] && index > 0) {
+    if (e.key === "Backspace" && otp[index] === "" && index > 0) {
       inputRefs.current[index - 1].focus();
     }
   };
+
+ 
 
   const handlePaste = (e) => {
     e.preventDefault();
@@ -297,18 +320,19 @@ const Header = () => {
               className="otp-inputs"
               onPaste={handlePaste} // Handle paste for all inputs
             >
-              {otp.map((digit, index) => (
-                <input
-                  key={index}
-                  ref={(el) => (inputRefs.current[index] = el)}
-                  type="text"
-                  inputMode="numeric"
-                  maxLength="1"
-                  value={digit}
-                  onChange={(e) => handleChange(e, index)}
-                  onKeyDown={(e) => handleKeyDown(e, index)}
-                />
-              ))}
+             {otp.map((digit, index) => (
+          <input
+            key={index}
+            ref={(el) => (inputRefs.current[index] = el)}
+            type="text"
+            inputMode="numeric"
+            maxLength="1"
+            value={digit}
+            onChange={(e) => handleChange(e, index)}
+            onKeyDown={(e) => handleKeyDown(e, index)}
+            style={{ width: "40px", fontSize: "20px", textAlign: "center" }}
+          />
+        ))}
             </div>
 
             <p className="info">
