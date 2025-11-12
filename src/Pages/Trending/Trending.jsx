@@ -950,11 +950,11 @@ const handleCloseModal = () => {
   label="Select your value"
   step={0.1}
   min={0}
-  max={10} // ✅ Set max to $10
+  max={10} 
   values={values}
   onChange={(vals) => {
     setValues(vals);
-    setAmount(parseFloat(vals[0].toFixed(1))); // ✅ updates amount as you drag
+    setAmount(parseFloat(vals[0].toFixed(1)));
   }}
   renderTrack={({ props, children }) => (
     <div
