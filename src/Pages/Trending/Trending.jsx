@@ -635,6 +635,7 @@ const Trending = () => {
                             > */}
                     <div className="card_row_main">
       {marketsAll.map((market) => {
+        console.log(market,"---0-----=-=")
         switch (market.design) {
           case "design1":
             return (
