@@ -1,7 +1,10 @@
 .header_Main{
     display: flex;
-    max-width: 1350px;
+    width: 1250px;
     margin: auto;
+    padding: 20px 0px;
+    margin-left: 17px;
+    margin-right: 17px;
 }
 
 a{
@@ -11,8 +14,7 @@ a{
 .header_lft{
     display: flex;
     align-items: center;
-    padding: 20px 0;
-    width: 90%;
+    width: 70%;
     gap: 20px;
 }
 
@@ -21,12 +23,12 @@ a{
     align-items: center;
     font-family: var(--interFont);
     color: #fff;
+    font-size: 22px;
+    font-weight: 500;
 }
 
-.header_rgt{
-    display: flex;
-    align-items: center;
-    margin-left: auto;
+.header_lft > a > img {
+    width: 43px;
 }
 
 .header_iput{
@@ -42,8 +44,8 @@ a{
 .header_iput{
     display: flex;
     align-items: center;
-    width: 500px;
-    padding: 10px 10px 14px;
+    width: 550px;
+    padding: 10px 14px 10px 10px;
     border-radius: 8px;
     height: 40px;
     background: #2f3f50;
@@ -58,17 +60,65 @@ a{
     background: transparent;
     height: 100%;
     border: none;
+    font-family: var(--interFont);
+    color: #838d9f;
+    font-size: 15px;
 }
 
 .header_iput > input::placeholder{
     color: #838d9f;
+    font-size: 15px;
 }
 
 .header_iput > span {
     color: #838d9f;
+    position: relative;
+    bottom: 1px;
 }
 
 .head_howAler {
     display: flex;
     align-items: center;
+    color: #2c9cdb;
+    margin-left: 15px;
+    gap: 5px;
+    font-family: var(--interFont);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+.header_rgt{
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 20px;
+}
+
+
+.header_rgt > .login {
+    font-size: 16px;
+    color: #299cdb;
+    font-family: var(--interFont);
+    border: none;
+    background: transparent;
+    font-weight: 500;
+}
+
+.header_rgt > .signup {
+    font-size: 15px;
+    color: #FFF;
+    font-family: var(--interFont);
+    background: #2c9cdb;
+    font-weight: 400;
+    border-radius: 5px;
+    padding: 7px 13px;
+    border: none;
+}
+
+.headr_hambur{
+    color: #fff;
+    font-size: 20px;
+    position: relative;
+    bottom: 4px;
 }
