@@ -626,6 +626,7 @@
     position: absolute;
     right: 6px;
     top: 7px;
+    cursor: pointer;
     width: 20px;
     height: 20px;
     /* background: #ff0000; */
@@ -685,15 +686,15 @@
     width: 100%;
     margin-top: auto;
     border-radius: 8px;
-    padding: 4px 10px;
+    padding: 8px 10px;
 }
 
 .yesCrd_btn{
-    background: #27AE60;
+    background: #2c9cdb;
 }
 
 .noCrd_btn{
-    background: #E64800;
+    background: #2c9cdb;
 }
 
 .buy_yes{

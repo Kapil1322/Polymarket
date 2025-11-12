@@ -30,10 +30,13 @@ input:active{
 
 
 .colorr {
-  background: #2f3f50  !important;
+  background: #2c3f4f !important;
   border-radius: 12px;
 }
 
+.text_polymarket{
+      color: #899cb2 !important;
+}
 .wallet-icons img {
   width: 40px;
   margin: 0 10px;
@@ -310,6 +313,8 @@ z-index: 1 !important;
     justify-content: space-between;
     padding: 12px;
     width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
     /* height: 54px; */
 }
 
@@ -332,4 +337,20 @@ z-index: 1 !important;
 .down-arrow:hover i {
   transform: translateY(3px);
   opacity: 0.8;
+}
+.nolimt_instant{
+  color: #899cb2 !important;
+}
+.deposit_with_Paypal{
+      font-weight: 400 !important;
+}
+.modal_polymarkethead{
+  position: relative;
+}
+.close_icon{
+    font-size: 26px;
+    position: absolute;
+    right: 26px;
+    color: #fff;
+    top: 18px;
 }

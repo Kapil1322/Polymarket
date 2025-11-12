@@ -228,7 +228,7 @@ function Header() {
 
             <div
               className="otp-inputs"
-              onPaste={handlePaste} // Handle paste for all inputs
+              onPaste={handlePaste} 
             >
               {otp.map((digit, index) => (
                 <input
