@@ -241,6 +241,7 @@ a{
     font-size: 17px;
     color: #fff;
     margin-bottom: 10px;
+    cursor: pointer;
 }
 
 .proDrop_active ul li > button {
