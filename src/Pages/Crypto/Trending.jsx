@@ -227,7 +227,7 @@ const CustomOption = (props) => (
 
 
 const Trending = () => {
-  const [tabActive, setTabActive] = useState(1)
+  const [tabActive, setTabActive] = useState(7)
   const [tabActive2, setTabActive2] = useState(1)
     const [hoveredBtn, setHoveredBtn] = useState(null);
     const [yesCard, setYesCard] = useState(false)
