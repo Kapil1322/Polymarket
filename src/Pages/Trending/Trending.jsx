@@ -107,11 +107,14 @@ const Trending = () => {
                               tabIndex="0"
                             > */}
                       <div className='card_row_main'>
+                        
                         <div className='card_row_crd'>
                           <div className='card1_img'>
                             <img src={new URL("../../assets/image/card_img1.webp", import.meta.url)} alt='' />
                             <h1>When will the Government shutdown end? </h1>
                           </div>
+
+                          <div className='card1_contn_wrp'>
                           <div className='card1_contn'>
                             <Link>November 8-11</Link>
                             <div className='card1_contnYes'>
@@ -128,6 +131,7 @@ const Trending = () => {
                               <button className='card1_Yesbtn'>Yes</button>
                               <button className='card1_Nobtn'>No</button>
                             </div>
+                          </div>
                           </div>
 
                           <div className='card1_bottom'>
@@ -171,6 +175,32 @@ const Trending = () => {
                             <button className='card2_btn1'>Nuggets</button>
                             <button className='card2_btn2'>Kings</button>
                           </div>
+
+                          <div className='card2_bottom'>
+                            <div className='card2_bottom_lft'>
+                              <span>{`$255k Vol.`}</span>
+                            <span>
+                              {` NBA`}
+                            </span>
+                            <span>
+                              {` Tomorrow 9:00 AM`}
+                            </span>
+                            </div>
+                            <div className='card2_bottom_rgt'>
+                              <span>
+                                <GoBookmark  />
+                              </span>
+                            </div>
+                          </div>
+
+                        </div>
+ 
+                        <div className='card_row_crd card_row_crd3'>
+                           <div className='card3_img'>
+                            <img src={new URL("../../assets/image/card_img1.webp", import.meta.url)} alt='' />
+                            <h1>Will a new country join the Abraham Accords in 2025? </h1>
+                          </div>
+                          
 
                         </div>
 
