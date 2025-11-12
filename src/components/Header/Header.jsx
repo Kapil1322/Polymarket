@@ -37,25 +37,8 @@ const Header = () => {
           method: "eth_requestAccounts",
         });
         setAccount(accounts[0]);
-
-        console.log("Connected account:", accounts[0]);
-      } catch (error) {
-        console.error("Error connecting to MetaMask:", error);
-      }
-    } else {
-      alert("MetaMask is not installed. Please install it to connect.");
-    }
-  };
-
-  const connectWalletLogin = async () => {
-    if (window.ethereum) {
-      try {
-        // Request accounts from MetaMask
-        const accounts = await window.ethereum.request({
-          method: "eth_requestAccounts",
-        });
-        setAccount(accounts[0]);
         setHeaderStatus(true);
+        localStorage.setItem("HeaderStatus",true)
          toast.success("Login Successfully");
 
         if (accounts[0]) {
@@ -70,11 +53,14 @@ const Header = () => {
     }
   };
 
+
+
   useEffect(() => {
     // Optional: Auto-connect if already connected
     if (window.ethereum && window.ethereum.selectedAddress) {
       connectWallet();
     }
+    setHeaderStatus(localStorage.getItem("HeaderStatus")??false)
   }, []);
 
   const handleChange = (e, index) => {
@@ -113,6 +99,7 @@ const Header = () => {
 
     // Close modal when all digits filled
     if (newOtp.length === 6) {
+      toast.success("verified sucessfull,continue to sign in")
       setOtpStatus(false);
       setregstatus(true);
       setEmail("");
@@ -135,9 +122,11 @@ const Header = () => {
   };
   const handleContinue_login = () => {
     if (!isValid) return;
-      toast.success("Login Successfully");
-    setregstatus(false);
-    setHeaderStatus(false);
+    setregstatus(false); 
+     setHeaderStatus(true);
+        localStorage.setItem("HeaderStatus",true)
+         toast.success("Login Successfully");
+
   };
 
   //JOTHI END ONBOARD
@@ -429,7 +418,7 @@ const Header = () => {
             </div>
 
             <div class="wallet-icons">
-              <div class="wallet-icon" onClick={connectWalletLogin}>
+              <div class="wallet-icon" onClick={connectWallet}>
                 <img src={MetamaskImg} alt="MetaMask" />
               </div>
               <div class="wallet-icon">
