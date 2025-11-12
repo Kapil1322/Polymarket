@@ -26,7 +26,30 @@ import { IoClose } from "react-icons/io5";
 import { Range } from "react-range";
 import { GiHamburgerMenu } from "react-icons/gi"
 import { GoBookmark } from "react-icons/go";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min.js"; // ensures modal JS & backdrop work
+// import "@fortawesome/fontawesome-free/css/all.min.css";
 
+
+import { IoIosArrowBack } from "react-icons/io";
+import { TbAlertCircleFilled } from "react-icons/tb";
+import { RxCopy } from "react-icons/rx";
+import { AiFillDollarCircle } from "react-icons/ai";
+import Select,{ components } from 'react-select';
+
+const Supportedtoken = [
+  { value: 'BTC', label: 'BTC',image:`../../assets/image/coinImg1.webp` },
+  { value: 'USDC', label: 'USDC',image:`../../assets/image/coinImg4.webp` },
+  { value: 'BNB', label: 'BNB',image:`../../assets/image/coinImg3.webp` },
+  { value: 'ETH', label: 'ETH',image:`../../assets/image/coinImg2.webp` },
+];
+ 
+const Supportedchain = [
+  { value: 'Bitcoin', label: 'Bitcoin',image: `../../assets/image/coinImg1.webp`,minValue:'Min $3' },
+  { value: 'Solana', label: 'Solana',image: `../../assets/image/coinImg5.webp`,minValue:'Min $10' },
+  { value: 'BSC', label: 'BSC',image: `../../assets/image/coinImg3.webp`,minValue:'Min $20' },
+  { value: 'Ethereum', label: 'Ethereum',image: `../../assets/image/coinImg2.webp`,minValue:'Min $2' },
+];
 
 const marketsAll = [
   {
@@ -558,6 +581,22 @@ const marketsAll = [
    
 ];
 
+
+const CustomOption = (props) => (
+<components.Option {...props}>
+<div style={{ display: "flex", alignItems: "center" }}>
+<img
+        src={new URL(props.data.image,import.meta.url)}
+        alt={props.data.label}
+        style={{ width: 20, height: 20, marginRight: 10 }}
+      />
+<span>{props.data.label}</span>
+<span className='minValue'>{props.data.minValue}</span>
+</div>
+</components.Option>
+);
+
+
 const Trending = () => {
   const [tabActive, setTabActive] = useState(1)
   const [tabActive2, setTabActive2] = useState(1)
@@ -581,23 +620,28 @@ const handleChange = (e) => {
 
   setAmount(num);
 };
+const reload =()=>{
+  window.location.reload();
+}
+// const handleCloseModal = () => {
+//   // const modalEl = document.getElementById("depositModal");
+//   const modalEl = new bootstrap.Modal('#depositModal');
+// modalEl.show();
 
-const handleCloseModal = () => {
-  const modalEl = document.getElementById("depositModal");
-  const modalInstance = Modal.getInstance(modalEl);
+//   const modalInstance = Modal.getInstance(modalEl);
 
-  if (modalInstance) {
-    modalInstance.hide();
-  }
+//   if (modalInstance) {
+//     modalInstance.hide();
+//   }
 
-  setTimeout(() => {
-    document.querySelectorAll(".modal-backdrop").forEach((b) => b.remove());
+//   setTimeout(() => {
+//     document.querySelectorAll(".modal-backdrop").forEach((b) => b.remove());
 
-    document.body.classList.remove("modal-open");
-    document.body.style.removeProperty("overflow");
-    document.body.style.removeProperty("padding-right");
-  }, 300);
-};
+//     document.body.classList.remove("modal-open");
+//     document.body.style.removeProperty("overflow");
+//     document.body.style.removeProperty("padding-right");
+//   }, 300);
+// };
   const increment = (num) => {
     setAmount((prev) => prev + num);
   };
@@ -1226,62 +1270,195 @@ const handleCloseModal = () => {
           </div>
         </div>
 
-          <div
-                class="modal fade" id="depositModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true"
-                >
-                  <div className="modal-dialog modal-dialog-centered modal_polymarkethead">
-                    <div className="modal-content text-center colorr">
-                     
-                      <h5 className="modal-title mb-1 text-white" id="loginModalLabel" >
-                       Deposit
-                      </h5>
-           <p className="text-white text_polymarket">Polymarket Balance : $0.00</p>
-             <span className='close_icon'  onClick={handleCloseModal}>
-        <IoClose />
-      </span>
-                      <hr className="hrdesign"/>
-                      <div class="deposit-container ">
-                         <div className="d-flex align-items-center">
-                          <img height={50}src={Transfer}></img>
-                          <div className="d-flex flex-column align-items-start">
-                            <h6 className="text-white mb-0 deposit_with_Paypal">Transfer Crypto </h6>
-                            <p className=" mb-0 nolimt_instant">No Limit .Instant</p>
-                          </div>
-                         </div>
-                         <div>
-                          <img height={20}src={Cryptocoinlogos}></img>
-                         </div>
-                      </div>
-                       <div class="deposit-container mt-1"
-                  data-bs-target="#depositModal2"
-                     data-bs-dismiss="modal"
-                  data-bs-toggle="modal" >
-                         <div className="d-flex align-items-center">
-                          <img height={50}src={Cardicon}></img>
-                          <div className="d-flex flex-column align-items-start">
-                            <h6 className="text-white mb-0 deposit_with_Paypal">Deposit with card </h6>
-                            <p className="mb-0 nolimt_instant">$50,000 limit .5 min</p>
-                          </div>
-                         </div>
-                         <div>
-                          <img height={20}src={VISACardlogos}></img>
-                         </div>
-                      </div>
-                       <div class="deposit-container mt-1">
-                         <div className="d-flex align-items-center">
-                          <img height={50}src={Paypalicon}></img>
-                          <div className="d-flex flex-column align-items-start">
-                            <h6 className="text-white mb-0 deposit_with_Paypal">Deposit with Paypal </h6>
-                            <p className=" mb-0 nolimt_instant">$10,000 limit .5 min</p>
-                          </div>
-                         </div>
-                         {/* <div>
-                          <img height={20}src={Cryptocoinlogos}></img>
-                         </div> */}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+         <div
+  className="modal fade"
+  id="depositModal"
+  tabIndex="-1"
+  aria-labelledby="depositModalLabel"
+  // aria-hidden="true"
+>
+  <div className="modal-dialog modal-dialog-centered">
+    <div className="modal-content text-center colorr">
+        <button
+              class="close-btn"
+              data-bs-dismiss="modal"
+            >
+              &times;
+            </button>
+      <h5 className="modal-title mb-1 text-white" id="depositModalLabel">
+        Deposit
+      </h5>
+      <p className="text-white">Polymarket Balance : $0.00</p>
+       
+      <hr className="hrdesign" />
+
+      {/* Crypto Transfer */}
+      <div className="deposit-container d-flex justify-content-between align-items-center"  data-bs-toggle="modal"
+        data-bs-target="#exampleModal"
+        data-bs-dismiss="modal">
+        <div className="d-flex align-items-center">
+          <img height={50} src={Transfer} alt="transfer" />
+          <div className="d-flex flex-column align-items-start ms-2">
+            <h6 className="text-white">Transfer Crypto</h6>
+            <p className="text-white mb-0">No Limit · Instant</p>
+          </div>
+        </div>
+        <img height={20} src={Cryptocoinlogos} alt="crypto logo" />
+      </div>
+
+      {/* Deposit with Card */}
+      <div
+        className="deposit-container mt-2 d-flex justify-content-between align-items-center"
+        data-bs-toggle="modal"
+        data-bs-target="#depositModal2"
+        data-bs-dismiss="modal"
+        style={{ cursor: "pointer" }}
+      >
+       
+        <div className="d-flex align-items-center">
+          <img height={50} src={Cardicon} alt="card" />
+          <div className="d-flex flex-column align-items-start ms-2">
+            <h6 className="text-white">Deposit with Card</h6>
+            <p className="text-white mb-0">$50,000 limit · 5 min</p>
+          </div>
+        </div>
+        <img height={20} src={VISACardlogos} alt="visa logo" />
+      </div>
+
+      {/* Deposit with Paypal */}
+      <div className="deposit-container mt-2 d-flex justify-content-between align-items-center">
+        <div className="d-flex align-items-center">
+          <img height={50} src={Paypalicon} alt="paypal" />
+          <div className="d-flex flex-column align-items-start ms-2">
+            <h6 className="text-white">Deposit with PayPal</h6>
+            <p className="text-white mb-0">$10,000 limit · 5 min</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{/* Second Modal */}
+<div
+  className="modal fade"
+  id="depositModal2"
+  tabIndex="-1"
+  aria-labelledby="depositModal2Label"
+  // aria-hidden="true"
+>
+  <div className="modal-dialog modal-dialog-centered">
+    <div className="modal-content text-center colorr">
+        <button 
+              onClick={reload}
+              class="close-btn"
+              data-bs-dismiss="modal"
+            >
+              &times;
+            </button>
+      <h5 className="modal-title mb-1 text-white" id="depositModal2Label">
+        Deposit
+      </h5>
+      <p className="text-white">Polymarket Balance : $0.00</p>
+      <hr className="hrdesign" />
+
+      <div className="d-flex justify-content-center mt-5">
+        <h4 className="text-white">EUR</h4>
+        <i className="fa-solid fa-chevron-down text-white m-2"></i>
+      </div>
+
+      <div className="d-flex justify-content-center p-5">
+        <h2 className="text-white">€ 435.00</h2>
+      </div>
+
+      <div className="wallet-icons text-white">
+        <div className="wallet-icon">€ 90</div>
+        <div className="wallet-icon">€ 435</div>
+        <div className="wallet-icon">€ 870</div>
+      </div>
+
+      <div className="deposit-container mt-2 d-flex justify-content-between align-items-center">
+        <div className="d-flex flex-column align-items-start">
+          <h6 className="text-white">Provider</h6>
+          <p className="text-white mb-0">Auto-picked for you</p>
+        </div>
+        <div>
+          <img height={20} src={VISACardlogos} alt="visa" />
+          <i className="fa-solid fa-chevron-right text-white m-2"></i>
+        </div>
+      </div>
+
+      <button className="btn btn-primary w-100 mt-4">Continue</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal transferPopup fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal-dialog  modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header modal_header">
+<IoIosArrowBack className='modalarrow' />
+<div className='modal_headercnt'>
+<h4>Transfer Crypto</h4>
+<span>Polymarket Balance: $0.00</span>
+</div>
+<button type="button" className='modalclose'  data-bs-dismiss="modal" aria-label="Close"><IoClose /></button>
+</div>
+<div class="modal-body modal_body">
+<div className='mdl_slct_wrp'>
+<div className='mdl_slct'>
+<label>Supported token</label>
+<Select components={{ Option: CustomOption }} placeholder={'Select'} options={Supportedtoken} />
+</div>
+<div className='mdl_slct'>
+<label>Supported chain <span>Min $20 <TbAlertCircleFilled /></span></label>
+<Select components={{ Option: CustomOption }} placeholder={'Select'} options={Supportedchain} />
+</div>
+</div>
+ 
+              <div className='qr_code_modal'>
+<img src={new URL("../../assets/image/qr_code.jpg",import.meta.url)} />
+</div>
+ 
+              <div className='deposit_add_wrp'>
+<div className='deposit_add_label'>
+<h1>Your deposit address <span><TbAlertCircleFilled /></span></h1>
+<Link>Terms apply</Link>
+</div>
+<div className='deposit_cpy_wrp'>
+<div className='deposit_cpy_text'>
+                    bc1q4pw6m8t5uk8nj5w7t4j3dz0vjv47ckwkrwran6
+</div>
+<div className='deposit_cpyicon'>
+<h4><span><RxCopy /></span> Copy address</h4>
+</div>
+</div>
+</div>
+ 
+              {/* <div className={`price_det_wrp ${modalDropDown ? 'active' : ''}`}> */}
+              <div className="price_det_wrp active">
+<div className='price_detitem' onClick={() => {
+                  // setModalDropDown(!modalDropDown)
+                }}>
+<span><AiFillDollarCircle /></span> <p>{`Price impact:  < 0.25%`}</p>
+</div>
+                {/* <div className={`price_detitem`} style={{ display: modalDropDown ? 'flex' : 'none' }}>
+<span><AiFillDollarCircle /></span> <p>{`Price impact:  < 0.25%`}</p>
+</div>
+<div className={`price_detitem`} style={{ display: modalDropDown ? 'flex' : 'none' }}>
+<span><AiFillDollarCircle /></span> <p>{`Price impact:  < 0.25%`}</p>
+</div>
+<div className={`price_detitem`} style={{ display: modalDropDown ? 'flex' : 'none' }}>
+<span><AiFillDollarCircle /></span> <p>{`Price impact:  < 0.25%`}</p>
+</div> */}
+</div>
+ 
+            </div>
+</div>
+</div>
+</div>
+
       </div>
     </div>
   )

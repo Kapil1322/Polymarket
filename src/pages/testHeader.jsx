@@ -228,7 +228,7 @@ function Header() {
 
             <div
               className="otp-inputs"
-              onPaste={handlePaste} 
+              onPaste={handlePaste} // Handle paste for all inputs
             >
               {otp.map((digit, index) => (
                 <input
@@ -293,11 +293,11 @@ function Header() {
       )}
 
         <div
-        class="modal fade" id="depositModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true"
+        class="modal fade" id="depositModal" tabindex="-1" aria-labelledby="lModalLabel" aria-hidden="true"
         >
           <div className="modal-dialog modal-dialog-centered ">
             <div className="modal-content text-center colorr">
-              <h5 className="modal-title mb-1 text-white" id="loginModalLabel" >
+              <h5 className="modal-title mb-1 text-white" id="lModalLabel" >
                Deposit
               </h5>
    <p className="text-white">Polymarket Balance : $0.00</p>
