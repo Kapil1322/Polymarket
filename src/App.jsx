@@ -6,6 +6,8 @@ import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from './pages/testHeader';
 import Trending from './Pages/Trending/Trending'
+import Newpoly from './Pages/Newpoly/Trending'
+import NewCrypto from './Pages/Crypto/Trending'
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -19,6 +21,8 @@ function App() {
         <Routes>
           <Route path="/Header" element={<Header />} />
               <Route path='/' element={<Trending />} />
+              <Route path='/new' element={<Newpoly />} />
+              <Route path='/crypto' element={<NewCrypto />} />
 
           </Routes>
           </BrowserRouter>

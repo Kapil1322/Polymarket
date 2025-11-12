@@ -7,6 +7,7 @@ import { VscSettings } from "react-icons/vsc";
 import { FaRegBookmark } from "react-icons/fa6";
 
 import { Modal } from 'bootstrap';
+import { useNavigate } from "react-router-dom";
 
 import { MdOutlineBookmarkBorder } from "react-icons/md";
 import { IoSearch } from "react-icons/io5";
@@ -604,6 +605,8 @@ const Trending = () => {
     const [yesCard, setYesCard] = useState(false)
     const [activeCard, setActiveCard] = useState({ cardId: null, type: null });
   const [noCard, setNoCard] = useState(false)
+    const navigate = useNavigate();
+
    const [amount, setAmount] = useState(0); 
    console.log(amount,'amount==')
      const [values, setValues] = React.useState([0]);
@@ -651,32 +654,41 @@ const reload =()=>{
       <Header />
       <div className='main_pages_common'>
         <div className='tab_main_wrp'>
-          <ul className="nav mb-3" id="pills-tab" role="tablist">
-            {
-              TabContent.map((item, i) => {
-                return (
-                  <li key={i}
-                    onClick={() => {
-                      // setTabActive(item.id);
-                    }} role="presentation">
-                    <button
-                      className={`${tabActive == item.id ? 'active' : ''} common_tabbtn`}
-                      id={`pills-${item.tabTitle}-tab`}
-                      data-bs-toggle="pill"
-                      data-bs-target={`#pills-${item.tabTitle}`}
-                      type="button" role="tab" aria-controls={`pills-${item.tabTitle}`}
-                      aria-selected="true"
-                    >
-                      {
-                        item.tabTitle == "Trending" ? <HiOutlineTrendingUp /> : null
-                      }
-                      {item.tabTitle}
-                    </button>
-                  </li>
-                )
-              })
+         <ul className="nav mb-3" id="pills-tab" role="tablist">
+  {TabContent.map((item, i) => {
+    return (
+      <li key={i} role="presentation">
+        <button
+          className={`${tabActive == item.id ? "active" : ""} common_tabbtn`}
+          id={`pills-${item.tabTitle}-tab`}
+          data-bs-toggle="pill"
+          data-bs-target={`#pills-${item.tabTitle}`}
+          type="button"
+          role="tab"
+          aria-controls={`pills-${item.tabTitle}`}
+          aria-selected="true"
+          onClick={(e) => {
+            if (item.tabTitle === "New") {
+              e.preventDefault(); 
+              navigate("/new");  
+            } 
+            if (item.tabTitle === "Crypto") {
+              e.preventDefault(); 
+              navigate("/crypto");  
             }
-          </ul>
+            else {
+              setTabActive(item.id); 
+            }
+          }}
+        >
+          {item.tabTitle === "Trending" ? <HiOutlineTrendingUp /> : null}
+          {item.tabTitle}
+        </button>
+      </li>
+    );
+  })}
+</ul>
+
           <div className="tab-content tabmain_cont" id="pills-tabContent">
             {
               TabContent.map((tabItem, i) => {
