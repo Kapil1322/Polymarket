@@ -354,7 +354,24 @@ function Header() {
               </h5>
    <p className="text-white">Polymarket Balance : $0.00</p>
               <hr className="hrdesign"/>
-           
+           <div className="d-flex justify-content-center mt-5">
+              <h4 className="text-white">EUR</h4>
+                  <i class="fa-solid fa-chevron-down text-white m-2"></i>
+           </div>
+             <div className="d-flex justify-content-center p-5">
+              <h2 className="text-white">€ 435.00</h2>
+           </div>
+             <div class="wallet-icons text-white">
+                <div class="wallet-icon" >
+                  € 90
+                </div>
+                <div class="wallet-icon">
+                  € 435
+                </div>
+                <div class="wallet-icon">
+                  € 870
+                </div>
+              </div>
                <div class="deposit-container mt-1">
                  <div className="d-flex align-items-center">
                   <div className="d-flex flex-column align-items-start">
@@ -364,10 +381,15 @@ function Header() {
                  </div>
                  <div>
                   <img height={20}src={VISACardlogos}></img>
-                  <i class="fa-solid fa-chevron-down"></i>
-
+                       <i class="fa-solid fa-chevron-right text-white m-2"></i>
                  </div>
               </div>
+
+               <button
+                className="btn btn-google w-100 mt-4 btn-primary"
+              >
+                Continue
+              </button>
             </div>
           </div>
         </div>
