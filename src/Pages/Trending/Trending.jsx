@@ -25,7 +25,7 @@ const Trending = () => {
                 return (
                   <li key={i}
                     onClick={() => {
-                      setTabActive(item.id);
+                      // setTabActive(item.id);
                     }} role="presentation">
                     <button
                       className={`${tabActive == item.id ? 'active' : ''} common_tabbtn`}
@@ -107,11 +107,14 @@ const Trending = () => {
                               tabIndex="0"
                             > */}
                       <div className='card_row_main'>
+                        
                         <div className='card_row_crd'>
                           <div className='card1_img'>
                             <img src={new URL("../../assets/image/card_img1.webp", import.meta.url)} alt='' />
                             <h1>When will the Government shutdown end? </h1>
                           </div>
+
+                          <div className='card1_contn_wrp'>
                           <div className='card1_contn'>
                             <Link>November 8-11</Link>
                             <div className='card1_contnYes'>
@@ -128,6 +131,7 @@ const Trending = () => {
                               <button className='card1_Yesbtn'>Yes</button>
                               <button className='card1_Nobtn'>No</button>
                             </div>
+                          </div>
                           </div>
 
                           <div className='card1_bottom'>
@@ -148,15 +152,58 @@ const Trending = () => {
                             </div>
                           </div>
                         </div>
+ 
+                        <div className='card_row_crd card_row_crd2'>
 
-                        <div className='card_row_crd'>
                           <div className='card2_imgwrp'>
                             <div className='card2_img'>
                               <img src={new URL("../../assets/image/card2_img1.webp", import.meta.url)} alt='' />
-                              <span>2</span>
+                              <span>Nuggets</span>
+                            </div>
+                            <h6>100%</h6>
+                          </div>
+
+                          <div className='card2_imgwrp'>
+                            <div className='card2_img'>
+                              <img src={new URL("../../assets/image/card2_img2.webp", import.meta.url)} alt='' />
+                              <span>Kings</span>
+                            </div>
+                            <h6>0%</h6>
+                          </div>
+
+                          <div className='card2_btnWrp'>
+                            <button className='card2_btn1'>Nuggets</button>
+                            <button className='card2_btn2'>Kings</button>
+                          </div>
+
+                          <div className='card2_bottom'>
+                            <div className='card2_bottom_lft'>
+                              <span>{`$255k Vol.`}</span>
+                            <span>
+                              {` NBA`}
+                            </span>
+                            <span>
+                              {` Tomorrow 9:00 AM`}
+                            </span>
+                            </div>
+                            <div className='card2_bottom_rgt'>
+                              <span>
+                                <GoBookmark  />
+                              </span>
                             </div>
                           </div>
+
                         </div>
+ 
+                        <div className='card_row_crd card_row_crd3'>
+                           <div className='card3_img'>
+                            <img src={new URL("../../assets/image/card_img1.webp", import.meta.url)} alt='' />
+                            <h1>Will a new country join the Abraham Accords in 2025? </h1>
+                          </div>
+                          
+
+                        </div>
+
                       </div>
                       {/* </div>
                           )
