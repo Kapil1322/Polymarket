@@ -144,7 +144,7 @@ function Header() {
           <div className="modal-dialog modal-dialog-centered ">
             <div className="modal-content text-center colorr">
               <h5 className="modal-title mb-3 text-white" id="loginModalLabel" >
-                Welcome to Polymarket
+                Welcome to BLF CLUB
               </h5>
 
               <button
@@ -245,9 +245,9 @@ function Header() {
             </div>
 
             <p className="info">
-              The Polymarket Staff will <b>NEVER</b> give you a code to enter.
+              The BLF CLUB Staff will <b>NEVER</b> give you a code to enter.
               If someone gives you a code to enter, this is a <b>phishing</b>{" "}
-              attempt and should be <b>reported</b> to Polymarket.
+              attempt and should be <b>reported</b> to BLF CLUB.
             </p>
 
             <p className="secured">
@@ -300,7 +300,7 @@ function Header() {
               <h5 className="modal-title mb-1 text-white" id="lModalLabel" >
                Deposit
               </h5>
-   <p className="text-white">Polymarket Balance : $0.00</p>
+   <p className="text-white">BLF CLUB Balance : $0.00</p>
               <hr className="hrdesign"/>
               <div class="deposit-container ">
                  <div className="d-flex align-items-center">
@@ -352,7 +352,7 @@ function Header() {
               <h5 className="modal-title mb-1 text-white" id="loginModalLabel" >
                Deposit
               </h5>
-   <p className="text-white">Polymarket Balance : $0.00</p>
+   <p className="text-white">BLF CLUB Balance : $0.00</p>
               <hr className="hrdesign"/>
            <div className="d-flex justify-content-center mt-5">
               <h4 className="text-white">EUR</h4>

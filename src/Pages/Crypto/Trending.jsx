@@ -928,7 +928,7 @@ const reload =()=>{
       <h5 className="modal-title mb-1 text-white" id="depositModalLabel">
         Deposit
       </h5>
-      <p className="text-white">Polymarket Balance : $0.00</p>
+      <p className="text-white">BLF CLUB Balance : $0.00</p>
        
       <hr className="hrdesign" />
 
@@ -999,7 +999,7 @@ const reload =()=>{
       <h5 className="modal-title mb-1 text-white" id="depositModal2Label">
         Deposit
       </h5>
-      <p className="text-white">Polymarket Balance : $0.00</p>
+      <p className="text-white">BLF CLUB Balance : $0.00</p>
       <hr className="hrdesign" />
 
       <div className="d-flex justify-content-center mt-5">
@@ -1041,7 +1041,7 @@ const reload =()=>{
 <IoIosArrowBack className='modalarrow' />
 <div className='modal_headercnt'>
 <h4>Transfer Crypto</h4>
-<span>Polymarket Balance: $0.00</span>
+<span>BLF CLUB Balance: $0.00</span>
 </div>
 <button type="button" className='modalclose'  data-bs-dismiss="modal" aria-label="Close" onClick={reload}><IoClose /></button>
 </div>
