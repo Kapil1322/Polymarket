@@ -333,6 +333,7 @@
 .card2_imgwrp{
     display: flex;
     align-items: center;
+    margin-bottom: 15px;
 }
 
 .card2_img{
@@ -350,4 +351,37 @@
 .card2_img > span{
     color: #f2f2f2;
     font-family: var(--interFont);
+}
+
+.card2_imgwrp > h6 {
+    color: #f2f2f2;
+    margin-bottom: 0;
+    font-size: 17px;
+    margin-left: auto;
+}
+
+.card2_btnWrp{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.card_row_crd2 .card2_btnWrp > button {
+    width: calc(50% - (15px/2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    padding: 8px 10px;
+    font-size: 15px;
+}
+
+.card_row_crd2 .card2_btnWrp > .card2_btn1{
+    background: #565a48;
+    color: #f9f941;
+}
+
+.card_row_crd2 .card2_btnWrp > .card2_btn2{
+    background: #364a70;
+    color: #80c0ff;
 }

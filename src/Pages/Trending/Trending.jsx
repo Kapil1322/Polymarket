@@ -25,7 +25,7 @@ const Trending = () => {
                 return (
                   <li key={i}
                     onClick={() => {
-                      setTabActive(item.id);
+                      // setTabActive(item.id);
                     }} role="presentation">
                     <button
                       className={`${tabActive == item.id ? 'active' : ''} common_tabbtn`}
@@ -148,15 +148,32 @@ const Trending = () => {
                             </div>
                           </div>
                         </div>
+ 
+                        <div className='card_row_crd card_row_crd2'>
 
-                        <div className='card_row_crd'>
                           <div className='card2_imgwrp'>
                             <div className='card2_img'>
                               <img src={new URL("../../assets/image/card2_img1.webp", import.meta.url)} alt='' />
-                              <span>2</span>
+                              <span>Nuggets</span>
                             </div>
+                            <h6>100%</h6>
                           </div>
+
+                          <div className='card2_imgwrp'>
+                            <div className='card2_img'>
+                              <img src={new URL("../../assets/image/card2_img2.webp", import.meta.url)} alt='' />
+                              <span>Kings</span>
+                            </div>
+                            <h6>0%</h6>
+                          </div>
+
+                          <div className='card2_btnWrp'>
+                            <button className='card2_btn1'>Nuggets</button>
+                            <button className='card2_btn2'>Kings</button>
+                          </div>
+
                         </div>
+
                       </div>
                       {/* </div>
                           )
