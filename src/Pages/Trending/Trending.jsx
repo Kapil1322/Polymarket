@@ -1403,7 +1403,7 @@ const reload =()=>{
 <h4>Transfer Crypto</h4>
 <span>Polymarket Balance: $0.00</span>
 </div>
-<button type="button" className='modalclose'  data-bs-dismiss="modal" aria-label="Close"><IoClose /></button>
+<button type="button" className='modalclose'  data-bs-dismiss="modal" aria-label="Close" onClick={reload}><IoClose /></button>
 </div>
 <div class="modal-body modal_body">
 <div className='mdl_slct_wrp'>
