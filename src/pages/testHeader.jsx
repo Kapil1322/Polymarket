@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState,useEffect , useRef } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min";
 import "../App.css";
@@ -6,6 +6,8 @@ import MetamaskImg from "../assets/MetaMask-icon.png";
 import PhontomImg from "../assets/Phantomwallet.png";
 import WalletConnect from "../assets/Walletconnect.png";
 import Coinbase from "../assets/Coinbase.png";
+import { ethers } from 'ethers';
+
 function Header() {
   const [otpStatus, setOtpStatus] = useState(false);
   const [loginStatus, setloginStatus] = useState(false);
@@ -13,8 +15,41 @@ function Header() {
   const [email, setEmail] = useState("");
   const [isValid, setIsValid] = useState(false);
   const inputRefs = useRef([]);
+  const [account, setAccount] = useState(null);
+  const [provider, setProvider] = useState(null);
+  const [signer, setSigner] = useState(null);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
 
+
+  const connectWallet = async () => {
+    if (window.ethereum) {
+      try {
+        // Request accounts from MetaMask
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        setAccount(accounts[0]);
+
+        // Initialize ethers provider and signer
+        const newProvider = new ethers.providers.Web3Provider(window.ethereum);
+        setProvider(newProvider);
+        const newSigner = newProvider.getSigner();
+        setSigner(newSigner);
+
+        console.log('Connected account:', accounts[0]);
+      } catch (error) {
+        console.error('Error connecting to MetaMask:', error);
+      }
+    } else {
+      alert('MetaMask is not installed. Please install it to connect.');
+    }
+  };
+
+  useEffect(() => {
+    // Optional: Auto-connect if already connected
+    if (window.ethereum && window.ethereum.selectedAddress) {
+      connectWallet();
+    }
+  }, []);
+  
   const handleChange = (e, index) => {
     const value = e.target.value;
     if (!/^\d*$/.test(value)) return; // Only numbers allowed
@@ -77,6 +112,8 @@ function Header() {
       {!loginStatus && (
         <button
           className="btn btn-primary"
+          data-bs-target="#loginModal"
+          data-bs-toggle="modal" 
           onClick={() => {
             setloginStatus(true);
           }}
@@ -84,17 +121,13 @@ function Header() {
           Open Login Modal
         </button>
       )}
-      {loginStatus && (
+      {/* {loginStatus && ( */}
         <div
-          // className="modal fade"
-          // id="loginModal"
-          tabIndex="-1"
-          // aria-labelledby="loginModalLabel"
-          aria-hidden="true"
+        class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true"
         >
           <div className="modal-dialog modal-dialog-centered ">
             <div className="modal-content text-center colorr">
-              <h5 className="modal-title mb-3 text-white" id="loginModalLabel">
+              <h5 className="modal-title mb-3 text-white" id="loginModalLabel" >
                 Welcome to Polymarket
               </h5>
 
@@ -132,7 +165,7 @@ function Header() {
               </div>
 
               <div class="wallet-icons">
-                <div class="wallet-icon">
+                <div class="wallet-icon" onClick={connectWallet}>
                   <img src={MetamaskImg} alt="MetaMask" />
                 </div>
                 <div class="wallet-icon">
@@ -152,7 +185,7 @@ function Header() {
             </div>
           </div>
         </div>
-      )}
+      {/* )} */}
 
       {otpStatus && (
         <div id="otpModal" className="popup-overlay">

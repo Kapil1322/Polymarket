@@ -5,14 +5,21 @@ import './App.css'
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from './pages/testHeader';
+import Trending from './Pages/Trending/Trending'
+
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
        <BrowserRouter >
+       <ToastContainer/>
         <Routes>
           <Route path="/Header" element={<Header />} />
+              <Route path='/' element={<Trending />} />
+
           </Routes>
           </BrowserRouter>
     </>
