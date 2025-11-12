@@ -18,7 +18,10 @@
   --interFont: "Inter", sans-serif;
 }
 
-
+body {
+    background: #1d2b3a !important;
+    --interFont: "Inter", sans-serif;
+}
 
 
 .colorr {
@@ -167,14 +170,14 @@
   color: #ffffff;
 }
 
-body {
+/* body {
   font-family: 'Inter', sans-serif;
   background: #0f1923;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100vh;
-}
+} */
 
 .popup-overlay {
   position: fixed;
