@@ -23,6 +23,11 @@ body {
     --interFont: "Inter", sans-serif;
 }
 
+input:focus,
+input:active{
+  outline: none;
+}
+
 
 .colorr {
   background: #2f3f50  !important;

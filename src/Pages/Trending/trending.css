@@ -105,6 +105,7 @@
     font-size: 20px;
     position: relative;
     bottom: 4px;
+    cursor: pointer;
 }
 
 .insSch_iput{
@@ -348,6 +349,7 @@
 .card1_bottom_rgt > span,.card2_bottom_rgt > span{
     color: #899cb2;
     font-size:18px;
+    cursor: pointer;
 }
 
 .card2_imgwrp{
@@ -427,4 +429,123 @@
 .card_row_crd2 .card2_btnWrp > .card2_btn2:hover{
     background: #4060c0;
     color: #80c0ff;
+}
+
+.card3_img{
+    position: relative;
+}
+
+.card3_contnYes{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.card3_contnYes .card3_Yesbtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    padding: 8px 10px;
+    background: #325455;
+    color: #43c773;
+    font-size: 15px;
+    font-weight: 400;
+    width: calc(50% - (10px/2));
+    font-weight: 600;
+}
+
+.card3_contnYes .card3_Yesbtn:hover{
+    background: #3bab68;
+    color: #f2f2f2;
+    font-weight: 500;
+}
+
+.card3_contnYes .card3_Nobtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    padding: 8px 10px;
+    background: #4a3e4c;
+    color: #e13843;
+    font-size: 15px;
+    font-weight: 400;
+    width: calc(50% - (10px/2));
+    font-weight: 600;
+}
+
+.card3_contnYes .card3_Nobtn:hover{
+    background: #e13737;
+    color: #f2f2f2;
+    font-weight: 500;
+}
+
+.card3_bottom{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 5px;
+}
+
+.card3_bottom_lft{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card3_bottom_lft > span{
+    color: #899cb2;
+    font-size: 13px;
+    position: relative;
+}
+
+.card3_bottom_rgt,.card2_bottom_rgt{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card3_bottom_rgt > span,.card2_bottom_rgt > span{
+    color: #899cb2;
+    font-size:18px;
+}
+
+.barOverflow {
+    width: 65px;
+    height: 36px;
+  overflow: hidden;
+  position: relative; 
+  margin-bottom: 0px; 
+  margin-left: auto;
+
+}
+
+.bar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  box-sizing: border-box;
+    border: 5px solid #559e79;
+    border-bottom-color: #4d657c;
+    border-right-color: #4d657c;
+}
+
+.bar_perc{
+    position: absolute;
+    top: 13px;
+    left: 21px;
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.bar_text{
+    position: absolute;
+    top: 33px;
+    right: 12px;
+    font-size: 13px;
+    color: #899cb2;
+    font-weight: 500;
 }
