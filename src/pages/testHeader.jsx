@@ -6,8 +6,13 @@ import MetamaskImg from "../assets/MetaMask-icon.png";
 import PhontomImg from "../assets/Phantomwallet.png";
 import WalletConnect from "../assets/Walletconnect.png";
 import Coinbase from "../assets/Coinbase.png";
+import Transfer from "../assets/Flashicon.png"
 import { ethers } from 'ethers';
-
+import Cryptocoinlogos from "../assets/Cryptocoinlogos.png"
+import Paypalicon from "../assets/Paypalicon.png"
+import Cardicon from "../assets/Cardicon.png"
+import Flashicon from "../assets/Flashicon.png"
+import VISACardlogos from "../assets/VISACardlogos.png"
 function Header() {
   const [otpStatus, setOtpStatus] = useState(false);
   const [loginStatus, setloginStatus] = useState(false);
@@ -121,6 +126,17 @@ function Header() {
           Open Login Modal
         </button>
       )}
+
+        <button
+          className="btn btn-primary"
+          data-bs-target="#depositModal"
+          data-bs-toggle="modal" 
+          onClick={() => {
+            setloginStatus(true);
+          }}
+        >
+          Open deposit Modal
+        </button>
       {/* {loginStatus && ( */}
         <div
         class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true"
@@ -275,6 +291,86 @@ function Header() {
           </div>
         </div>
       )}
+
+        <div
+        class="modal fade" id="depositModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true"
+        >
+          <div className="modal-dialog modal-dialog-centered ">
+            <div className="modal-content text-center colorr">
+              <h5 className="modal-title mb-1 text-white" id="loginModalLabel" >
+               Deposit
+              </h5>
+   <p className="text-white">Polymarket Balance : $0.00</p>
+              <hr className="hrdesign"/>
+              <div class="deposit-container ">
+                 <div className="d-flex align-items-center">
+                  <img height={50}src={Transfer}></img>
+                  <div className="d-flex flex-column align-items-start">
+                    <h6 className="text-white">Transfer Crypto </h6>
+                    <p className="text-white mb-0">No Limit .Instant</p>
+                  </div>
+                 </div>
+                 <div>
+                  <img height={20}src={Cryptocoinlogos}></img>
+                 </div>
+              </div>
+               <div class="deposit-container mt-1"
+          data-bs-target="#depositModal2"
+             data-bs-dismiss="modal"
+          data-bs-toggle="modal" >
+                 <div className="d-flex align-items-center">
+                  <img height={50}src={Cardicon}></img>
+                  <div className="d-flex flex-column align-items-start">
+                    <h6 className="text-white">Deposit with card </h6>
+                    <p className="text-white mb-0">$50,000 limit .5 min</p>
+                  </div>
+                 </div>
+                 <div>
+                  <img height={20}src={VISACardlogos}></img>
+                 </div>
+              </div>
+               <div class="deposit-container mt-1">
+                 <div className="d-flex align-items-center">
+                  <img height={50}src={Paypalicon}></img>
+                  <div className="d-flex flex-column align-items-start">
+                    <h6 className="text-white">Deposit with Paypal </h6>
+                    <p className="text-white mb-0">$10,000 limit .5 min</p>
+                  </div>
+                 </div>
+                 {/* <div>
+                  <img height={20}src={Cryptocoinlogos}></img>
+                 </div> */}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+        class="modal fade" id="depositModal2" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true"
+        >
+          <div className="modal-dialog modal-dialog-centered ">
+            <div className="modal-content text-center colorr">
+              <h5 className="modal-title mb-1 text-white" id="loginModalLabel" >
+               Deposit
+              </h5>
+   <p className="text-white">Polymarket Balance : $0.00</p>
+              <hr className="hrdesign"/>
+           
+               <div class="deposit-container mt-1">
+                 <div className="d-flex align-items-center">
+                  <div className="d-flex flex-column align-items-start">
+                    <h6 className="text-white">Provider </h6>
+                    <p className="text-white mb-0">Auto-picked for you</p>
+                  </div>
+                 </div>
+                 <div>
+                  <img height={20}src={VISACardlogos}></img>
+                  <i class="fa-solid fa-chevron-down"></i>
+
+                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
     </div>
   );
 }
