@@ -745,6 +745,33 @@ const Trending = () => {
                     alt=""
                   />
                   <h1>{market.question || "Default Question"}</h1>
+                  <div class="barOverflow">
+                    <div class="bar"></div>
+                    <span className='bar_perc'>61%</span>
+                  </div>
+                    <span className='bar_text'>chance</span>
+                </div>
+                <div className='card3_contnYes'>
+                  <button className='card3_Yesbtn'>Yes</button>
+                  <button className='card3_Nobtn'>No</button>
+                </div>
+
+                <div className='card3_bottom'>
+                  <div className='card3_bottom_lft'>
+                    <span>{`$32m Vol.`}</span>
+                    <span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><title>repeat-3</title><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor"><polyline points="9.25 4.75 11.25 2.75 9.25 .75"></polyline><path d="m11,2.75H3.25c-1.105,0-2,.895-2,2v.5"></path><polyline points="2.75 7.25 .75 9.25 2.75 11.25"></polyline><path d="m1,9.25h7.75c1.105,0,2-.895,2-2v-.5"></path></g></svg>
+                      {` annual`}
+                    </span>
+                  </div>
+                  <div className='card3_bottom_rgt'>
+                    <span>
+                      <ImGift />
+                    </span>
+                    <span>
+                      <GoBookmark />
+                    </span>
+                  </div>
                 </div>
               </div>
             );
