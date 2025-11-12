@@ -202,12 +202,13 @@
     align-items: center;
     gap: 15px;
     width: 100%;
+    flex-wrap: wrap;
 }
 
 .card_row_crd{
     display: flex;
-    width: calc(25% - (15px/4));
-    height: 200px;
+    width: calc(25% - (53px/4));
+    height: 193px;
     background: #2f3f50;
     border: 1px solid #384c5f;
     border-radius: 10px;
@@ -232,10 +233,11 @@
 }
 
 .card1_img > h1,.card3_img > h1 {
-    font-size: 15px;
+    font-size: 14px;
     color: #f2f2f2;
     font-family: var(--interFont);
     margin-bottom: 0;
+    font-weight: 600;
     line-height: normal;
 }
 
@@ -253,7 +255,7 @@
 .card1_contn > a {
     color: #f2f2f2;
     font-family: var(--interFont);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .card1_contnYes{
@@ -275,7 +277,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 5px;
-    padding: 5px 10px;
+    padding: 2px 10px;
     background: #325455;
     color: #43c773;
     font-size: 14px;
@@ -293,7 +295,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 5px;
-    padding: 5px 10px;
+    padding: 2px 10px;
     background: #4a3e4c;
     color: #e13843;
     font-size: 14px;
@@ -369,6 +371,8 @@
 .card2_img > span{
     color: #f2f2f2;
     font-family: var(--interFont);
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .card2_imgwrp > h6 {
