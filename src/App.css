@@ -307,6 +307,7 @@ z-index: 1 !important;
 .deposit-container {
     display: flex;
     align-items: center;
+    cursor: pointer;
     background-color: #2f3f50;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 3px;
