@@ -13,6 +13,9 @@ import { TbAlertCircleFilled } from "react-icons/tb";
 import { GiHamburgerMenu } from "react-icons/gi";
 import "./header.css";
 import { toast } from "react-toastify";
+import { IoNotificationsOutline } from "react-icons/io5";
+import { IoIosArrowDown } from "react-icons/io";
+import { RxCopy } from "react-icons/rx";
 
 const Header = () => {
   //JOTHI START ONBOARD
@@ -28,6 +31,7 @@ const Header = () => {
   const [provider, setProvider] = useState(null);
   const [signer, setSigner] = useState(null);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [dropdownStaus, setDropdownStaus] = useState(false)
 
   const connectWallet = async () => {
     if (window.ethereum) {
@@ -203,13 +207,68 @@ const Header = () => {
               >
                 Sign Up
               </button>
-            </>
-          ) : (
-            <button className=" signup">Dashboard</button>
-          )}
-          <div className="headr_hambur">
+              <div className="headr_hambur">
             <GiHamburgerMenu />
           </div>
+            </>
+          ) : (
+            <div className="after_login_rgt">
+                <div className="porfol_headr">
+                    <h6>Portfolio</h6>
+                    <span>$0.00</span>
+                </div>
+                <div className="cash_headr">
+                    <h6>Cash</h6>
+                    <span>$0.00</span>
+                </div>
+                <button className="deposit_header">
+                    Deposit
+                </button>
+                <span className="notification"><IoNotificationsOutline /></span>
+                <div className="profile_wrp_main" onMouseEnter={() => {setDropdownStaus(true)}} onMouseLeave={()=>{setDropdownStaus(false)}}>
+                    <div className="profile_wrp">
+                        <span></span>
+                        <IoIosArrowDown />
+                    </div>
+                    <div className={`proDrop ${dropdownStaus ? 'proDrop_active' : ''}`}>
+                        <ul>
+                            <div className="profile_text_wrp">
+                            <img  src={new URL("../../assets/image/profile.jfif",import.meta.url)} />
+                            <div className="profile_text">
+                                <h5>0xA27A4CFAd...</h5>
+                                <span>0xA27A...2D67 <RxCopy /></span>
+                            </div>
+                        </div>
+                            <li>
+                                Leaderboard
+                            </li>
+                            <li>
+                                Rewards
+                            </li>
+                            <li>
+                                Watchlist
+                            </li>
+                            <li>
+                                Accuracy
+                            </li>
+                            <li>
+                                Documentation
+                            </li>
+                            <li>
+                                Terms of Use
+                            </li>
+                            <li>
+                                <button onClick={() => {
+                                    localStorage.removeItem('HeaderStatus')
+                                    setHeaderStatus(false)
+                                    setDropdownStaus(false)
+                                }}>Logout</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+          )}
         </div>
       </div>
 
