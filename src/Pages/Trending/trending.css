@@ -46,7 +46,7 @@
     background-color: #3d5266;
 }
 
-.tab_main_wrp button {
+.tab_main_wrp .common_tabbtn {
     background: transparent;
     border: none;
     color: #899cb2;
@@ -57,11 +57,11 @@
     align-items: center;
 }
 
-.tab_main_wrp button.active {
+.tab_main_wrp .common_tabbtn.active {
     color: #f2f2f2;
 }
 
-.tab_main_wrp button > svg {
+.tab_main_wrp .common_tabbtn > svg {
     font-size: 18px;
 }
 
@@ -215,6 +215,8 @@
     border-radius: 10px;
     flex-direction: column;
     padding: 13px;
+    position: relative;
+    overflow: hidden;
 }
 
 .card1_img,.card3_img{
@@ -283,6 +285,7 @@
     color: #43c773;
     font-size: 14px;
     font-weight: 400;
+    border: none;
 }
 
 .card1_contnYes .card1_Yesbtn:hover{
@@ -301,6 +304,7 @@
     color: #e13843;
     font-size: 14px;
     font-weight: 400;
+    border: none;
 }
 
 .card1_contnYes .card1_Nobtn:hover{
@@ -398,6 +402,7 @@
     border-radius: 5px;
     padding: 8px 10px;
     font-size: 15px;
+    border: none;
 }
 
 .card_row_crd2 .card2_btnWrp > .card2_btn1{
@@ -454,6 +459,7 @@
     font-weight: 400;
     width: calc(50% - (10px/2));
     font-weight: 600;
+    border: none;
 }
 
 .card3_contnYes .card3_Yesbtn:hover{
@@ -474,6 +480,7 @@
     font-weight: 400;
     width: calc(50% - (10px/2));
     font-weight: 600;
+    border: none;
 }
 
 .card3_contnYes .card3_Nobtn:hover{
@@ -548,4 +555,151 @@
     font-size: 13px;
     color: #899cb2;
     font-weight: 500;
+}
+
+.yesNoCrd{
+    display: none;
+}
+
+.yesNoCrd.active{
+    display: flex;
+    position: absolute;
+    align-items: flex-start;
+    background: #2f3f50;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+    height: 193px;
+    border: 1px solid #384c5f;
+    border-radius: 10px;
+    padding: 13px;
+    animation: blob-bounce 0.5s alternate linear;
+    flex-direction: column;
+
+}
+
+
+@keyframes blob-bounce {
+  0% {
+    height: 0px;
+  }
+
+  /* 80% {
+    height: 193px;
+  }
+
+  90% {
+    height: 189px;
+  } */
+
+  100% {
+    height: 193px;
+  }
+}
+
+.yesNoCrd_img{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.yesNoCrd_img > img{
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    opacity: 1;
+    object-fit: cover;
+}
+
+.yesNoCrd_img > h1{
+    font-size: 14px;
+    color: #f2f2f2;
+    font-family: var(--interFont);
+    margin-bottom: 0;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.yesNoCrd_img > span {
+    position: absolute;
+    right: 6px;
+    top: 7px;
+    width: 20px;
+    height: 20px;
+    /* background: #ff0000; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+} 
+.yesNoCrd_inputWrp{
+    display: flex;
+    gap: 10p;
+}
+
+.yesNoCrd_input{
+    display: flex;
+    align-items: center;
+    background: #1d2b3a;
+    padding: 8px;
+    border-radius: 7px;
+    width: 160px;
+}
+
+.yesNoCrd_input > input{
+    background: transparent;
+    border: none;
+    width: 100%;
+    color: #f2f2f2;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.yesNoCrd_input > input::placeholder{
+    color: #f2f2f2;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.yesNoCrd_input > span{
+    font-size: 13px;
+    font-weight: 400;
+    color: #6e8d92;
+    background: #2c3f4f;
+    margin-left: 7px;
+    font-weight: 500;
+    padding: 2px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.yesNoCrd_btn{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    border: none;
+    width: 100%;
+    margin-top: auto;
+    border-radius: 8px;
+    padding: 4px 10px;
+}
+
+.yesCrd_btn{
+    background: #27AE60;
+}
+
+.noCrd_btn{
+    background: #E64800;
+}
+
+.buy_yes{
+    color: #f2f2f2;
+    font-size: 15px;
+    font-weight: 500;
+}
+.toWin_btn{
+    font-size: 12px;
+    color: #ccecd9;
 }
