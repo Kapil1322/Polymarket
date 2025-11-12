@@ -636,7 +636,9 @@
 } 
 .yesNoCrd_inputWrp{
     display: flex;
-    gap: 10p;
+    gap: 20px;
+    width: 100%;
+    align-items: center;
 }
 
 .yesNoCrd_input{
@@ -645,7 +647,7 @@
     background: #1d2b3a;
     padding: 8px;
     border-radius: 7px;
-    width: 160px;
+    min-width: 140px;
 }
 
 .yesNoCrd_input > input{
@@ -703,3 +705,20 @@
     font-size: 12px;
     color: #ccecd9;
 }
+
+.range_thumb{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.range_thumb > span {
+    font-size: 10px;
+    position: relative;
+    bottom: 1px;
+    left: 1px;
+    color: lightgray;
+    transform: rotate(90deg);
+}
+
