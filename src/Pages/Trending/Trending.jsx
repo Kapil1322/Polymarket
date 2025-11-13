@@ -1142,12 +1142,12 @@ const reload =()=>{
           }
           alt=""
         />
-        <h1>
-          {market.question
+        <h1 className='quest_name'><Link to={"/event"} style={{color:'inherit'}}>{market.question
             ? market.question.length > 20
               ? market.question.substring(0, 20) + "..."
               : market.question
-            : "Default Question"}
+            : "Default Question"}</Link>
+          
         </h1>
 
         <div className="barOverflow">
