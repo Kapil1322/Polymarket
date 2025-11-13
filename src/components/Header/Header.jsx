@@ -41,6 +41,8 @@ import { RxCopy } from "react-icons/rx";
 import { AiFillDollarCircle } from "react-icons/ai";
 import Select,{ components } from 'react-select';
 
+import { RiCompass3Fill } from "react-icons/ri";
+
 const Supportedtoken = [
   { value: 'BTC', label: 'BTC',image:`../../assets/image/coinImg1.webp` },
   { value: 'USDC', label: 'USDC',image:`../../assets/image/coinImg4.webp` },
@@ -217,11 +219,12 @@ const Header = () => {
       <div className="header_Main">
         <div className="header_lft">
           <Link>
-            <img
+            {/* <img
               src={
                 new URL("../../assets/image/logo_icon.webp", import.meta.url)
               }
-            />
+            /> */}
+            <RiCompass3Fill className="logo_header" />
             BLF CLUB
             <span></span>
           </Link>

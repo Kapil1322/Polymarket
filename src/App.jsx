@@ -14,6 +14,8 @@ import Geopolitics from './Pages/Geopolitics/Trending'
 import World from './Pages/World/Trending'
 import Tech from './Pages/Tech/Trending'
 import Culture from './Pages/Culture/Trending'
+import Breaking from './Pages/Breaking/Breaking'
+import EventDetails from './Pages/EventDetail/EventDetails';
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -35,6 +37,8 @@ function App() {
               <Route path='/world' element={<World />} />
               <Route path='/tech' element={<Tech />} />
               <Route path='/culture' element={<Culture />} />
+              <Route path='/event' element={<EventDetails />} />
+              {/* <Route path='/breaking' element={<Breaking />} /> */}
 
           </Routes>
           </BrowserRouter>

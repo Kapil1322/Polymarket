@@ -779,7 +779,7 @@ const reload =()=>{
              <div key={market.id} className="card_row_crd">
   <div className="card1_img">
     <img src={market.img} alt="" />
-    <h1>{market.question}</h1>
+    <h1 className='quest_name'><Link to={"/event"} style={{color:'inherit'}}>{market.question}</Link></h1>
   </div>
 
  <div className="card1_contn_wrp">
