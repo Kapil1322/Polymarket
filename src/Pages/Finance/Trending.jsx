@@ -462,6 +462,22 @@ const reload =()=>{
               e.preventDefault(); 
               navigate("/");  
             } 
+             if (item.tabTitle === "Geopolitics") {
+              e.preventDefault(); 
+              navigate("/geopolitics");  
+            }
+            if (item.tabTitle === "World") {
+              e.preventDefault(); 
+              navigate("/world");  
+            }
+            if (item.tabTitle === "Tech") {
+              e.preventDefault(); 
+              navigate("/tech");  
+            } 
+             if (item.tabTitle === "Culture") {
+              e.preventDefault(); 
+              navigate("/culture");  
+            } 
             else {
               setTabActive(item.id); 
             }
@@ -721,7 +737,7 @@ const reload =()=>{
 
             );
 
-          case "design2":
+            case "design2":
             return (
               <div key={market.id} className="card_row_crd card_row_crd2">
                 <div className="card2_imgwrp">
@@ -736,6 +752,7 @@ const reload =()=>{
                   </div>
                   <h6>{market.options[0]?.percent}</h6>
                 </div>
+          
                 <div className="card2_imgwrp">
                   <div className="card2_img">
                     <img
@@ -748,12 +765,35 @@ const reload =()=>{
                   </div>
                   <h6>{market.options[1]?.percent}</h6>
                 </div>
-
+          
                 <div className="card2_btnWrp">
-                  <button className="card2_btn1"  onClick={() => setActiveCard({ cardId: market.id, type: "yes" })}>{market.options[0]?.label}</button>
-                  <button className="card2_btn2"  onClick={() => setActiveCard({ cardId: market.id, type: "no" })}>{market.options[1]?.label}</button>
+                  <button
+                    className="card2_btn1"
+                    onMouseEnter={() => setHoveredBtn(`${market.id}-yes`)}
+                    onMouseLeave={() => setHoveredBtn(null)}
+                    onClick={() => setActiveCard({ cardId: market.id, type: "yes" })}
+                  >
+                    {hoveredBtn === `${market.id}-yes`
+                      ? market.options[0]?.percent
+                        ? market.options[0].percent
+                        : "0%"
+                      : market.options[0]?.label}
+                  </button>
+          
+                  <button
+                    className="card2_btn2"
+                    onMouseEnter={() => setHoveredBtn(`${market.id}-no`)}
+                    onMouseLeave={() => setHoveredBtn(null)}
+                    onClick={() => setActiveCard({ cardId: market.id, type: "no" })}
+                  >
+                    {hoveredBtn === `${market.id}-no`
+                      ? market.options[1]?.percent
+                        ? market.options[1].percent
+                        : "0%"
+                      : market.options[1]?.label}
+                  </button>
                 </div>
-
+          
                 <div className="card2_bottom">
                   <div className="card2_bottom_lft">
                     <span>{`${market.volume} Vol.`}</span>
@@ -765,90 +805,115 @@ const reload =()=>{
                     </span>
                   </div>
                 </div>
-
+          
                 {activeCard.cardId === market.id && (
-  <div className={`yesNoCrd active`}>
-    <div className="yesNoCrd_img">
-      <img src={'https://res.cloudinary.com/dqtdd1frp/image/upload/v1762944778/PHX_ovw5ga.webp'} alt="" />
-      <h1>{market.options[0]?.label}</h1>
-      <span onClick={() =>{
-         setActiveCard({ cardId: null, type: null });
-         setAmount(0)
-      }}>
-        <IoClose />
-      </span>
-    </div>
-
-    <div className="yesNoCrd_inputWrp">
-      <div className="yesNoCrd_input">
-        <input
-          type="text"
-          value={`$${amount}`} 
-          onChange={handleChange} 
-        />
-        <span onClick={() => increment(1)}>+1</span>
-        <span onClick={() => increment(10)}>+10</span>
-      </div>
-    <Range
-  label="Select your value"
-  step={0.1}
-  min={0}
-  max={10} 
-  values={values}
-  onChange={(vals) => {
-    setValues(vals);
-    setAmount(parseFloat(vals[0].toFixed(1)));
-  }}
-  renderTrack={({ props, children }) => (
-    <div
-      {...props}
-      style={{
-        ...props.style,
-        height: "5px",
-        borderRadius: "10px",
-        width: "100%",
-        background: `linear-gradient(89deg, rgb(90, 176, 255) -0.86%, rgb(221, 87, 255) ${vals[0] * 10}%, #80888d ${vals[0] * 10}%)`,
-      }}
-    >
-      {children}
-    </div>
-  )}
-  renderThumb={({ props }) => (
-    <div
-      {...props}
-      key={props.key}
-      style={{
-        ...props.style,
-        height: "18px",
-        width: "18px",
-        borderRadius: "50%",
-        backgroundColor: "#ffffff",
-      }}
-      className="range_thumb"
-    >
-      <span><GiHamburgerMenu /></span>
-    </div>
-  )}
-/>
-    </div>
-
-    {activeCard.type === "yes" ? (
-      <button className="yesNoCrd_btn yesCrd_btn"  data-bs-target="#depositModal"
-          data-bs-toggle="modal" >
-        <span className="buy_yes">Deposit</span>
-      </button>
-    ) : (
-      <button className="yesNoCrd_btn noCrd_btn"  data-bs-target="#depositModal"
-          data-bs-toggle="modal" >
-        <span className="buy_yes">Deposit</span>
-      </button>
-    )}
-  </div>
-)}
+                  <div className={`yesNoCrd active`}>
+                    <div className="yesNoCrd_img">
+                      <img
+                        src={
+                          activeCard.type === "yes"
+                            ? "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762944778/PHX_ovw5ga.webp"
+                            : "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762944798/DAL_chag6z.webp"
+                        }
+                        alt=""
+                      />
+                      <h1>
+                        {activeCard.type === "yes"
+                          ? market.options[0]?.label
+                          : market.options[1]?.label}
+                      </h1>
+                      <span
+                        onClick={() => {
+                          setActiveCard({ cardId: null, type: null });
+                          setAmount(0);
+                        }}
+                      >
+                        <IoClose />
+                      </span>
+                    </div>
+          
+                    <div className="yesNoCrd_inputWrp">
+                      <div className="yesNoCrd_input">
+                        <input
+                          type="text"
+                          value={`$${amount}`}
+                          onChange={handleChange}
+                        />
+                        <span onClick={() => increment(1)}>+1</span>
+                        <span onClick={() => increment(10)}>+10</span>
+                      </div>
+          
+                      <Range
+                        label="Select your value"
+                        step={0.1}
+                        min={0}
+                        max={10}
+                        values={values}
+                        onChange={(vals) => {
+                          setValues(vals);
+                          setAmount(parseFloat(vals[0].toFixed(1)));
+                        }}
+                        renderTrack={({ props, children }) => (
+                          <div
+                            {...props}
+                            style={{
+                              ...props.style,
+                              height: "5px",
+                              borderRadius: "10px",
+                              width: "100%",
+                              background: `linear-gradient(89deg, rgb(90, 176, 255) -0.86%, rgb(221, 87, 255) ${
+                                values[0] * 10
+                              }%, #80888d ${values[0] * 10}%)`,
+                            }}
+                          >
+                            {children}
+                          </div>
+                        )}
+                        renderThumb={({ props }) => (
+                          <div
+                            {...props}
+                            key={props.key}
+                            style={{
+                              ...props.style,
+                              height: "18px",
+                              width: "18px",
+                              borderRadius: "50%",
+                              backgroundColor: "#ffffff",
+                            }}
+                            className="range_thumb"
+                          >
+                            <span>
+                              <GiHamburgerMenu />
+                            </span>
+                          </div>
+                        )}
+                      />
+                    </div>
+          
+                    {activeCard.type === "yes" ? (
+                      <button
+                        className="yesNoCrd_btn yesCrd_btn"
+                        data-bs-target="#depositModal"
+                        data-bs-toggle="modal"
+                      >
+                        <span className="buy_yes">Deposit</span>
+                      </button>
+                    ) : (
+                      <button
+                        className="yesNoCrd_btn noCrd_btn"
+                        data-bs-target="#depositModal"
+                        data-bs-toggle="modal"
+                      >
+                        <span className="buy_yes">Deposit</span>
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
             );
-
-          case "design3":
+          
+          
+                    case "design3":
             return (
               <div key={market.id} className="card_row_crd card_row_crd3">
                 <div className="card3_img">
@@ -866,21 +931,43 @@ const reload =()=>{
                         : market.question
                       : "Default Question"}
                   </h1>
-
+          
                   <div className="barOverflow">
                     <div className="bar"></div>
                     <span className="bar_perc">{market.percentage}%</span>
                   </div>
                   <span className="bar_text">chance</span>
                 </div>
+          
                 <div className="card3_contnYes">
-                  <button className="card3_Yesbtn" onClick={() => setActiveCard({ cardId: market.id, type: "yes" })}>Yes</button>
-                  <button className="card3_Nobtn" onClick={() => setActiveCard({ cardId: market.id, type: "no" })}>No</button>
+                  <button
+                    className="card3_Yesbtn"
+                    onMouseEnter={() => setHoveredBtn(`${market.id}-yes`)}
+                    onMouseLeave={() => setHoveredBtn(null)}
+                    onClick={() => setActiveCard({ cardId: market.id, type: "yes" })}
+                  >
+                    {hoveredBtn === `${market.id}-yes`
+                      ? market.percentage
+                        ? `${market.percentage}%`
+                        : "0%"
+                      : "Yes"}
+                  </button>
+          
+                  <button
+                    className="card3_Nobtn"
+                    onMouseEnter={() => setHoveredBtn(`${market.id}-no`)}
+                    onMouseLeave={() => setHoveredBtn(null)}
+                    onClick={() => setActiveCard({ cardId: market.id, type: "no" })}
+                  >
+                    {hoveredBtn === `${market.id}-no`
+                      ? 100 - (market.percentage || 0) + "%"
+                      : "No"}
+                  </button>
                 </div>
-
+          
                 <div className="card3_bottom">
                   <div className="card3_bottom_lft">
-                    <span>{`$32m Vol.`}</span>
+                    <span>{`${market.volume || "$32m"} Vol.`}</span>
                     <span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -914,84 +1001,99 @@ const reload =()=>{
                     </span>
                   </div>
                 </div>
-
-                {activeCard.cardId === market.id && (
-  <div className={`yesNoCrd active`}>
-    <div className="yesNoCrd_img">
-      <img src={market.img} alt="" />
-      <h1>{market.question}</h1>
-      <span onClick={() =>{
-         setActiveCard({ cardId: null, type: null });
-         setAmount(0)
-      }}>
-        <IoClose />
-      </span>
-    </div>
-
-    <div className="yesNoCrd_inputWrp">
-      <div className="yesNoCrd_input">
-        <input
-          type="text"
-          value={`$${amount}`} 
-          onChange={handleChange} 
-        />
-        <span onClick={() => increment(1)}>+1</span>
-        <span onClick={() => increment(10)}>+10</span>
           
-      </div>
-      <Range
-      label="Select your value"
-      step={0.1}
-      min={0}
-      max={100}
-      values={values}
-      onChange={(values) => setValues(values)}
-      renderTrack={({ props, children }) => (
-        <div
-          {...props}
-          style={{
-            ...props.style,
-            height: "5px",
-            borderRadius:'10px',
-            width: "100%",
-            background: `linear-gradient(89deg, rgb(90, 176, 255) -0.86%, rgb(221, 87, 255)  ${values[0]}%,#80888d ${values[0]}%)`,
-          }}
-        >
-          {children}
-        </div>
-      )}
-      renderThumb={({ props }) => (
-        <div
-          {...props}
-          key={props.key}
-          style={{
-            ...props.style,
-            height: "18px",
-            width: "18px",
-            borderRadius:"50%",
-            backgroundColor: "#ffffff",
-          }}
-          className='range_thumb'
-        >
-          <span><GiHamburgerMenu /></span>
-        </div>
-      )}
-    />
-    </div>
-
-    {activeCard.type === "yes" ? (
-      <button className="yesNoCrd_btn yesCrd_btn"  data-bs-target="#depositModal"
-          data-bs-toggle="modal" >
-        <span className="buy_yes">Deposit</span>
-      </button>
-    ) : (
-      <button className="yesNoCrd_btn noCrd_btn"  data-bs-target="#depositModal"
-          data-bs-toggle="modal" >
-        <span className="buy_yes">Deposit</span>
-      </button>
-    )}
-  </div>
-)}
+                {activeCard.cardId === market.id && (
+                  <div className={`yesNoCrd active`}>
+                    <div className="yesNoCrd_img">
+                      <img src={market.img} alt="" />
+                      <h1>{market.question}</h1>
+                      <span
+                        onClick={() => {
+                          setActiveCard({ cardId: null, type: null });
+                          setAmount(0);
+                        }}
+                      >
+                        <IoClose />
+                      </span>
+                    </div>
+          
+                    <div className="yesNoCrd_inputWrp">
+                      <div className="yesNoCrd_input">
+                        <input
+                          type="text"
+                          value={`$${amount}`}
+                          onChange={handleChange}
+                        />
+                        <span onClick={() => increment(1)}>+1</span>
+                        <span onClick={() => increment(10)}>+10</span>
+                      </div>
+          
+                      <Range
+                        label="Select your value"
+                        step={0.1}
+                        min={0}
+                        max={10}
+                        values={values}
+                        onChange={(vals) => {
+                          setValues(vals);
+                          setAmount(vals[0]);
+                        }}
+                        renderTrack={({ props, children }) => (
+                          <div
+                            {...props}
+                            style={{
+                              ...props.style,
+                              height: "5px",
+                              borderRadius: "10px",
+                              width: "100%",
+                              background: `linear-gradient(89deg, rgb(90, 176, 255) -0.86%, rgb(221, 87, 255) ${
+                                values[0] * 10
+                              }%, #80888d ${values[0] * 10}%)`,
+                            }}
+                          >
+                            {children}
+                          </div>
+                        )}
+                        renderThumb={({ props }) => (
+                          <div
+                            {...props}
+                            key={props.key}
+                            style={{
+                              ...props.style,
+                              height: "18px",
+                              width: "18px",
+                              borderRadius: "50%",
+                              backgroundColor: "#ffffff",
+                            }}
+                            className="range_thumb"
+                          >
+                            <span>
+                              <GiHamburgerMenu />
+                            </span>
+                          </div>
+                        )}
+                      />
+                    </div>
+          
+                    {activeCard.type === "yes" ? (
+                      <button
+                        className="yesNoCrd_btn yesCrd_btn"
+                        data-bs-target="#depositModal"
+                        data-bs-toggle="modal"
+                      >
+                        <span className="buy_yes">Deposit</span>
+                      </button>
+                    ) : (
+                      <button
+                        className="yesNoCrd_btn noCrd_btn"
+                        data-bs-target="#depositModal"
+                        data-bs-toggle="modal"
+                      >
+                        <span className="buy_yes">Deposit</span>
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
             );
 

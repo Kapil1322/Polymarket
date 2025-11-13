@@ -286,8 +286,12 @@ h3 {
   height: 16px;
 }
 body{
-  background: #1d2b3a;
+  background: #1d2b3a !important;
     --interFont: "Inter", sans-serif;
+}
+
+.quest_name:hover{
+  text-decoration: underline;
 }
 
 .modal.fade{

@@ -11,6 +11,13 @@ import NewCrypto from './Pages/Crypto/Trending'
 import Finance from './Pages/Finance/Trending'
 import Politics from './Pages/Politics/Trending'
 import Leaderboard from "./pages/leaderboard/leaderboard"
+import Geopolitics from './Pages/Geopolitics/Trending'
+import World from './Pages/World/Trending'
+import Tech from './Pages/Tech/Trending'
+import Culture from './Pages/Culture/Trending'
+import Breaking from './Pages/Breaking/Breaking'
+import EventDetails from './Pages/EventDetail/EventDetails';
+
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 function App() {
@@ -28,6 +35,12 @@ function App() {
               <Route path='/finance' element={<Finance />} />
               <Route path='/politics' element={<Politics />} />
               <Route path='/Leaderboard' element={<Leaderboard />} />
+              <Route path='/geopolitics' element={<Geopolitics />} />
+              <Route path='/world' element={<World />} />
+              <Route path='/tech' element={<Tech />} />
+              <Route path='/culture' element={<Culture />} />
+              <Route path='/event' element={<EventDetails />} />
+              {/* <Route path='/breaking' element={<Breaking />} /> */}
 
           </Routes>
           </BrowserRouter>

@@ -1,0 +1,57 @@
+.brek_insd_rowWrp{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    padding: 20px 10px;
+}
+
+.brek_insd_lftcol{
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    width: calc(65% - (50px/2));
+    overflow: auto;
+}
+
+.brek_insd_rgtcol{
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    width: calc(35% - (50px/2));
+}
+
+.brek_insd_bnner{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 35px 50px 10px;
+    background: #1f3f56;
+    border-radius: 15px;
+    width: 100%;
+}
+
+.brek_insd_bnner > h5 {
+    font-size: 16px;
+    font-weight: 700;
+    font-family: var(--interFont);
+    color: #778a98;
+    margin-bottom: 6px;
+} 
+
+.brek_insd_bnner > h2 {
+    font-size: 26px;
+    font-weight: 500;
+    font-family: var(--interFont);
+    color: #fff;
+    margin-bottom:20px;
+} 
+
+.brek_insd_bnner > p {
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--interFont);
+    color: #778a98;
+    margin-bottom:20px;
+} 

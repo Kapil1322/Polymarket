@@ -287,3 +287,15 @@ a{
     border-radius: 50%;
     margin-right: 15px;
 }
+
+.logo_header{
+    font-size: 33px;
+    margin-right: 7px;
+    position: relative;
+    bottom: 2px;
+    background: linear-gradient(to bottom, #72bbff 47%, #2797ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    fill: #2797FF;
+}

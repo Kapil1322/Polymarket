@@ -183,8 +183,8 @@
 }
 
 .insideSearch_main > ul button.active{
-    background: #20415a;
-    color: #2c9cdb;
+    background: #20415a !important;
+    color: #2c9cdb !important;
 }
 
 .tabmain_cont{
