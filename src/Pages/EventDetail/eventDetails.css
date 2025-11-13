@@ -377,3 +377,101 @@
 .evnt_main_graph > img{
     width: 100%;
 }
+
+.cmmn_tble_respon{
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.cmmn_table{
+    width: 100%;
+}
+
+.cmmn_tbl_thead{
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #3d5266;
+}
+
+.cmmn_tbl_th{
+    color: #899cb2;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--interFont);
+}
+
+.cmmn_tbl_tr{
+    display: flex;
+    width: 100%;
+    padding: 15px 0 10px;
+    border-bottom: 1px solid #3d5266;
+}
+
+.cmmn_tbl_tdcnt{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.cmmn_tbl_tdcnt > h5 {
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--interFont);
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.cmmn_tbl_tdcnt > span {
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--interFont);
+    color: #778a98;
+    margin-bottom: 5px;
+}
+
+.cmmn_tbl_td_rgt{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cmmn_tbl_td_rgt > h4 {
+    color: #fff;
+    font-size: 30px;
+    font-family: var(--interFont);
+    font-weight: 500;
+}
+
+.cmmn_tbl_td_rgtbtn{
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 10px;
+}
+
+.cmmn_tbl_td_rgtbtn > button {
+    border: none;
+    background: #2D9CDB;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: var(--interFont);
+}
+
+.cmmn_tbl_td_rgtbtn > button:first-child{
+    background: #3bab68;
+}
+
+.cmmn_tbl_td_rgtbtn > button:last-child{
+    background: #3b2d39;
+    color: #be3638;
+}

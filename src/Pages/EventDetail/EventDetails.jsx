@@ -104,6 +104,145 @@ const EventDetails = () => {
                                                 <div className='evnt_main_graph'>
                                                     <img src={new URL("../../assets/image/graph_main.webp",import.meta.url)} />
                                                 </div>
+
+                                                <div className='cmmn_tble_respon'>
+                                                    <div className='cmmn_table'>
+                                                        <div className='cmmn_tbl_thead'>
+                                                            <div className='cmmn_tbl_th' style={{ width: '50%' }}>OUTCOME</div>
+                                                            <div className='cmmn_tbl_th' style={{ width: '50%' }}>% CHANCE</div>
+                                                        </div>
+                                                        <div className='cmmn_tbl_body'>
+
+                                                            <div className='cmmn_tbl_tr'>
+                                                                <div style={{ width: '50%' }} className='cmmn_tbl_td'>
+                                                                    <div className='cmmn_tbl_tdcnt'>
+                                                                        <h5>November 12</h5>
+                                                                        <span>$11,506,153 Vol.</span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div style={{ width: '50%' }} className={`cmmn_tbl_td `}>
+                                                                    <div className='cmmn_tbl_td_rgt'>
+                                                                        <h4>{'<15%'}</h4>
+                                                                        <div className='cmmn_tbl_td_rgtbtn'>
+                                                                            <button>Sell Yes 93.7¢</button>
+                                                                        <button>Sell No 100.7¢</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div className='cmmn_tbl_tr'>
+                                                                <div style={{ width: '50%' }} className='cmmn_tbl_td'>
+                                                                    <div className='cmmn_tbl_tdcnt'>
+                                                                        <h5>November 10</h5>
+                                                                        <span>$11,506,100 Vol.</span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div style={{ width: '50%' }} className={`cmmn_tbl_td `}>
+                                                                    <div className='cmmn_tbl_td_rgt'>
+                                                                        <h4>{'<30%'}</h4>
+                                                                        <div className='cmmn_tbl_td_rgtbtn'>
+                                                                            <button>Sell Yes 43.7¢</button>
+                                                                        <button>Sell No 65.7¢</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div className='cmmn_tbl_tr'>
+                                                                <div style={{ width: '50%' }} className='cmmn_tbl_td'>
+                                                                    <div className='cmmn_tbl_tdcnt'>
+                                                                        <h5>November 08</h5>
+                                                                        <span>$11,650,153 Vol.</span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div style={{ width: '50%' }} className={`cmmn_tbl_td `}>
+                                                                    <div className='cmmn_tbl_td_rgt'>
+                                                                        <h4>{'<90%'}</h4>
+                                                                        <div className='cmmn_tbl_td_rgtbtn'>
+                                                                            <button>Sell Yes 90.7¢</button>
+                                                                        <button>Sell No 50¢</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div className='cmmn_tbl_tr'>
+                                                                <div style={{ width: '50%' }} className='cmmn_tbl_td'>
+                                                                    <div className='cmmn_tbl_tdcnt'>
+                                                                        <h5>November 12</h5>
+                                                                        <span>$11,506,153 Vol.</span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div style={{ width: '50%' }} className={`cmmn_tbl_td `}>
+                                                                    <div className='cmmn_tbl_td_rgt'>
+                                                                        <h4>{'<45%'}</h4>
+                                                                        <div className='cmmn_tbl_td_rgtbtn'>
+                                                                            <button>Sell Yes 93.7¢</button>
+                                                                        <button>Sell No 100.7¢</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div className='cmmn_tbl_tr'>
+                                                                <div style={{ width: '50%' }} className='cmmn_tbl_td'>
+                                                                    <div className='cmmn_tbl_tdcnt'>
+                                                                        <h5>November 12</h5>
+                                                                        <span>$11,506,153 Vol.</span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div style={{ width: '50%' }} className={`cmmn_tbl_td `}>
+                                                                    <div className='cmmn_tbl_td_rgt'>
+                                                                        <h4>{'<15%'}</h4>
+                                                                        <div className='cmmn_tbl_td_rgtbtn'>
+                                                                            <button>Sell Yes 93.7¢</button>
+                                                                        <button>Sell No 100.7¢</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div className='cmmn_tbl_tr'>
+                                                                <div style={{ width: '50%' }} className='cmmn_tbl_td'>
+                                                                    <div className='cmmn_tbl_tdcnt'>
+                                                                        <h5>November 12</h5>
+                                                                        <span>$11,506,153 Vol.</span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div style={{ width: '50%' }} className={`cmmn_tbl_td `}>
+                                                                    <div className='cmmn_tbl_td_rgt'>
+                                                                        <h4>{'<15%'}</h4>
+                                                                        <div className='cmmn_tbl_td_rgtbtn'>
+                                                                            <button>Sell Yes 93.7¢</button>
+                                                                        <button>Sell No 100.7¢</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div className='cmmn_tbl_tr'>
+                                                                <div style={{ width: '50%' }} className='cmmn_tbl_td'>
+                                                                    <div className='cmmn_tbl_tdcnt'>
+                                                                        <h5>November 12</h5>
+                                                                        <span>$11,506,153 Vol.</span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div style={{ width: '50%' }} className={`cmmn_tbl_td `}>
+                                                                    <div className='cmmn_tbl_td_rgt'>
+                                                                        <h4>{'<15%'}</h4>
+                                                                        <div className='cmmn_tbl_td_rgtbtn'>
+                                                                            <button>Sell Yes 93.7¢</button>
+                                                                        <button>Sell No 100.7¢</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
 
                                             <div className='evet_insd_rgtcol'>
