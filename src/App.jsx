@@ -10,6 +10,10 @@ import Newpoly from './Pages/Newpoly/Trending'
 import NewCrypto from './Pages/Crypto/Trending'
 import Finance from './Pages/Finance/Trending'
 import Politics from './Pages/Politics/Trending'
+import Geopolitics from './Pages/Geopolitics/Trending'
+import World from './Pages/World/Trending'
+import Tech from './Pages/Tech/Trending'
+import Culture from './Pages/Culture/Trending'
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -27,6 +31,10 @@ function App() {
               <Route path='/crypto' element={<NewCrypto />} />
               <Route path='/finance' element={<Finance />} />
               <Route path='/politics' element={<Politics />} />
+              <Route path='/geopolitics' element={<Geopolitics />} />
+              <Route path='/world' element={<World />} />
+              <Route path='/tech' element={<Tech />} />
+              <Route path='/culture' element={<Culture />} />
 
           </Routes>
           </BrowserRouter>

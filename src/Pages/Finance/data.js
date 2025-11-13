@@ -29,10 +29,7 @@ export const TabContent = [
         id:8,
         tabTitle:'Geopolitics',
     },
-    {   
-        id:9,
-        tabTitle:'Earnings',
-    },
+   
     {   
         id:10,
         tabTitle:'Tech',
@@ -56,6 +53,10 @@ export const TabContent = [
     {   
         id:15,
         tabTitle:'Mentions',
+    },
+     {   
+        id:9,
+        tabTitle:'Earnings',
     },
     {   
         id:5,
