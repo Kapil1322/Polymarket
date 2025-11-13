@@ -288,6 +288,14 @@ const reload =()=>{
               e.preventDefault(); 
               navigate("/crypto");  
             }
+             if (item.tabTitle === "Finance") {
+              e.preventDefault(); 
+              navigate("/finance");  
+            }
+             if (item.tabTitle === "Politics") {
+              e.preventDefault(); 
+              navigate("/politics");  
+            }
             else {
               setTabActive(item.id); 
             }
