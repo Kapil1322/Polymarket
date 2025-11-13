@@ -1,0 +1,23 @@
+.table-container{
+     display: flex;
+    align-items: center;
+    justify-content: center !important;
+    cursor: pointer;
+    background-color: #2f3f50;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    justify-content: space-between;
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    height: 400px;
+}
+.fontsizecheck{
+    font-size: 30px;
+}
+.imgenorecord{
+    width: 429px;
+    height: 306px;
+    background: #2f3f50 !important;
+}

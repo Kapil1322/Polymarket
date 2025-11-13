@@ -16,6 +16,7 @@ import { toast } from "react-toastify";
 import { IoNotificationsOutline } from "react-icons/io5";
 import { IoIosArrowDown } from "react-icons/io";
 // import { RxCopy } from "react-icons/rx";
+import { useNavigate } from "react-router-dom";
 
 import Flashicon from "../../assets/Flashicon.png"
 import Transfer from "../../assets/Flashicon.png"
@@ -70,7 +71,10 @@ const Header = () => {
   const [signer, setSigner] = useState(null);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [dropdownStaus, setDropdownStaus] = useState(false)
-
+    const navigate = useNavigate();
+const moveLeaderBoard=()=>{
+  navigate("/Leaderboard")
+}
   const connectWallet = async () => {
     if (window.ethereum) {
       try {
@@ -295,7 +299,7 @@ const Header = () => {
                                 <span>0xA27A...2D67 <RxCopy /></span>
                             </div>
                         </div>
-                            <li>
+                            <li  onClick={moveLeaderBoard}>
                                 Leaderboard
                             </li>
                             <li>
