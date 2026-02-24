@@ -15,6 +15,11 @@ import Geopolitics from './Pages/Geopolitics/Trending'
 import World from './Pages/World/Trending'
 import Tech from './Pages/Tech/Trending'
 import Culture from './Pages/Culture/Trending'
+import ClimateScience from './Pages/ClimateScience/Trending'
+import Economy from './Pages/Economy/Trending'
+import Elections from './Pages/Elections/Trending'
+import Mentions from './Pages/Mentions/Trending'
+import Sports from './Pages/Sports/Trending'
 import Breaking from './Pages/Breaking/Breaking'
 import EventDetails from './Pages/EventDetail/EventDetails';
 
@@ -30,6 +35,7 @@ function App() {
         <Routes>
           <Route path="/Header" element={<Header />} />
               <Route path='/' element={<Trending />} />
+              <Route path='/breaking' element={<Breaking />} />
               <Route path='/new' element={<Newpoly />} />
               <Route path='/crypto' element={<NewCrypto />} />
               <Route path='/finance' element={<Finance />} />
@@ -39,6 +45,11 @@ function App() {
               <Route path='/world' element={<World />} />
               <Route path='/tech' element={<Tech />} />
               <Route path='/culture' element={<Culture />} />
+              <Route path='/climate-science' element={<ClimateScience />} />
+              <Route path='/economy' element={<Economy />} />
+              <Route path='/election' element={<Elections />} />
+              <Route path='/mention' element={<Mentions />} />
+              <Route path='/sport' element={<Sports />} />
               <Route path='/event' element={<EventDetails />} />
               {/* <Route path='/breaking' element={<Breaking />} /> */}
 

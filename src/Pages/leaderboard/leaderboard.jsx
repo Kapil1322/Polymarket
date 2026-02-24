@@ -61,6 +61,10 @@ const Leaderboard = () => {
           aria-controls={`pills-${item.tabTitle}`}
           aria-selected="true"
           onClick={(e) => {
+             if (item.tabTitle === "breaking") {
+              e.preventDefault(); 
+              navigate("/breaking");  
+            } 
             if (item.tabTitle === "New") {
               e.preventDefault(); 
               navigate("/new");  

@@ -55,103 +55,103 @@ const Supportedchain = [
 const marketsAll = [
   {
     id: 1,
-    question: "Thailand x Cambodia military engagement by...?",
+    question: "Thailand x Cambodia military engagement by January 2026?",
     options: [
-      { label: "November 30", percent: "88%" },
-      { label: "December 31", percent: "86%" },
+      { label: "January 31", percent: "88%" },
+      { label: "February 28", percent: "86%" },
       { label: "March 31, 2026", percent: "86%" }
     ],
     volume: "$11k",
-    img: 'https://res.cloudinary.com/dqtdd1frp/image/upload/v1762954868/thailand-x-cambodia-military-engagement-by-6McERs5DMw4k_pocwq6.webp',
+    img: "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762954868/thailand-x-cambodia-military-engagement-by-6McERs5DMw4k_pocwq6.webp",
     category: "Politics",
     design: "design1",
-     yes:'Yes',
-    no:'No',
-    rewards:'700',
+    yes: "Yes",
+    no: "No",
+    rewards: "700",
     coords: [38.9072, -77.0369],
-    date: "2025-11-12"
+    date: "2026-01-15"
   },
-   {
+  {
     id: 2,
-    question: "Turkish forces in Gaza in 2025?",
+    question: "Turkish forces in Gaza in January 2026?",
     options: [
       { label: "Yes", percent: "4%" },
       { label: "No", percent: "11%" }
     ],
     volume: "$689k",
     category: "Finance",
-     rewards:'50',
-     design: "design3",
-     percentage: "68",
-    img: 'https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955025/turkish-forces-in-gaza-in-2025-m4e34Ytx7Zu5_wyzkms.webp',
+    rewards: "50",
+    design: "design3",
+    percentage: "68",
+    img: "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955025/turkish-forces-in-gaza-in-2025-m4e34Ytx7Zu5_wyzkms.webp",
     coords: [37.7749, -122.4194],
-    date: "2025-12-15"
+    date: "2026-01-15"
   },
   {
     id: 3,
-    question: "NY-8 Democratic Primary Winner",
+    question: "NY-8 Democratic Primary Winner (January 2026)",
     options: [
       { label: "Hakeem Jeffries", percent: "95%" },
-      { label: "Vance Bostic", percent: "11%" },
+      { label: "Vance Bostic", percent: "11%" }
     ],
     volume: "$5m",
-    rewards:'1260',
-    yes:'Yes',
-    no:'No',
+    rewards: "1260",
+    yes: "Yes",
+    no: "No",
     design: "design1",
-    img: 'https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955577/vv-0350593c6f_kv2uoa.webp',
+    img: "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955577/vv-0350593c6f_kv2uoa.webp",
     category: "Politics",
     coords: [38.9072, -77.0369],
-    date: "2025-11-12"
+    date: "2026-01-15"
   },
   {
     id: 4,
-    question: "Will Trump disparage Nick Fuentes by December 31?",
+    question: "Will Trump disparage Nick Fuentes by January 31, 2026?",
     options: [
       { label: "Yes", percent: "4%" },
       { label: "No", percent: "11%" }
     ],
     volume: "$689k",
     category: "Finance",
-     rewards:'50',
-     design: "design3",
-     percentage: "12",
-    img: 'https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955669/will-trump-disparage-nick-fuentes-by-december-31-8OGgbR_7_j9j_iqu8hl.webp',
+    rewards: "50",
+    design: "design3",
+    percentage: "12",
+    img: "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955669/will-trump-disparage-nick-fuentes-by-december-31-8OGgbR_7_j9j_iqu8hl.webp",
     coords: [37.7749, -122.4194],
-    date: "2025-12-15"
+    date: "2026-01-15"
   },
   {
     id: 5,
-    question: "Thailand strikes Cambodia by...?",
+    question: "Thailand strikes Cambodia by January 2026?",
     options: [
-      { label: "November 30", percent: "9%" },
-      { label: "December 31", percent: "11%" },
+      { label: "January 31", percent: "9%" },
+      { label: "February 28", percent: "11%" }
     ],
-     rewards:'830',
-     design: "design1",
-      yes:'Yes',
-    no:'No',
-    img: 'https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955767/thailand-strikes-cambodia-by-friday-s2_f6oWpx1-Q_nnj9ag.webp',
+    rewards: "830",
+    design: "design1",
+    yes: "Yes",
+    no: "No",
+    img: "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955767/thailand-strikes-cambodia-by-friday-s2_f6oWpx1-Q_nnj9ag.webp",
     volume: "$75m",
     category: "Politics",
     coords: [39.0997, -94.5786],
-    date: "2026-02-02"
+    date: "2026-01-15"
   },
   {
     id: 6,
-    question: "Oh Se-hoon in jail by November 30?",
+    question: "Oh Se-hoon in jail by January 31, 2026?",
     options: [
       { label: "Yes", percent: "4%" },
       { label: "No", percent: "11%" }
     ],
     volume: "$689k",
     category: "Finance",
-     rewards:'50',
-     design: "design3",
-     percentage: "98",
-    img: 'https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955841/oh-se-hoon-in-jail-by-november-30-Hg0FGB60WaPk_uhlcyu.webp',
+    rewards: "50",
+    design: "design3",
+    percentage: "98",
+    img: "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762955841/oh-se-hoon-in-jail-by-november-30-Hg0FGB60WaPk_uhlcyu.webp",
     coords: [37.7749, -122.4194],
-    date: "2025-12-15"
+    date: "2026-01-15"
   },
   {
     id: 7,
@@ -162,37 +162,35 @@ const marketsAll = [
     ],
     volume: "$524m",
     category: "Sports",
-     yes:'Yes',
-    no:'No',
-     rewards:'30',
-     design: "design1",
-    img: 'https://res.cloudinary.com/dqtdd1frp/image/upload/v1762956013/israel-and-indonesia-normalize-relations-by-li5jCvNLbZK9_1_kjeumk.webp',
+    yes: "Yes",
+    no: "No",
+    rewards: "30",
+    design: "design1",
+    img: "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762956013/israel-and-indonesia-normalize-relations-by-li5jCvNLbZK9_1_kjeumk.webp",
     coords: [39.0997, -94.5786],
-    date: "2026-02-02"
+    date: "2026-01-15"
   },
-  
-   {
+  {
     id: 8,
-    question: "#3 Most Streamed Spotify Artist 2025",
+    question: "#3 Most Streamed Spotify Artist January 2026",
     options: [
       { label: "Drake", percent: "50%" },
       { label: "The Weeknd", percent: "23%" },
       { label: "Taylor Swift", percent: "12%" },
-      { label: "Ariana Grande", percent: "10%" },
+      { label: "Ariana Grande", percent: "10%" }
     ],
     volume: "$433k",
-    img: 'https://res.cloudinary.com/dqtdd1frp/image/upload/v1762934647/top-spotify-artist-2024-zhLoKxCkS05j_fze0op.webp',
+    img: "https://res.cloudinary.com/dqtdd1frp/image/upload/v1762934647/top-spotify-artist-2024-zhLoKxCkS05j_fze0op.webp",
     category: "Sports",
     design: "design1",
-     yes:'Spi.',
-    no:'Tea.',
-    rewards:'0',
+    yes: "Spi.",
+    no: "Tea.",
+    rewards: "0",
     coords: [38.9072, -77.0369],
-    date: "2025-11-12"
-  },
-  
-   
+    date: "2026-01-15"
+  }
 ];
+
 
 
 const CustomOption = (props) => (
@@ -280,9 +278,18 @@ const reload =()=>{
           aria-controls={`pills-${item.tabTitle}`}
           aria-selected="true"
           onClick={(e) => {
+              
             if (item.tabTitle === "Trending") {
               e.preventDefault(); 
               navigate("/");  
+            } 
+               if (item.tabTitle === "Breaking") {
+              e.preventDefault(); 
+              navigate("/breaking");  
+            } 
+             if (item.tabTitle === "New") {
+              e.preventDefault(); 
+              navigate("/new");  
             } 
             if (item.tabTitle === "Crypto") {
               e.preventDefault(); 
